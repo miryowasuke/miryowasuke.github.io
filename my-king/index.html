@@ -5,19 +5,63 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="My King は、好きなものを並べてあとから眺める、私だけのベストランキングアプリです。"
+      content="My King は、なんとなくの「好き」を自分の順位で並べて、あとから眺められるランキングアプリです。ラーメン、映画、推し、旅行先など、好きなものを写真付きでコレクションできます。"
     />
     <meta name="robots" content="index,follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:title" content="My King｜私だけのベストランキング" />
+    <meta property="og:description" content="なんとなくの好きを、自分の順位で並べる。好きなものをコレクションして眺めるランキングアプリ。" />
+    <meta property="og:url" content="https://miryowasuke.github.io/my-king/" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="My King｜私だけのベストランキング" />
+    <meta name="twitter:description" content="なんとなくの好きを、自分の順位で並べる。好きなものをコレクションして眺めるランキングアプリ。" />
+
     <link rel="canonical" href="https://miryowasuke.github.io/my-king/" />
+    <link rel="sitemap" type="application/xml" href="../sitemap.xml" />
+
     <title>My King｜私だけのベストランキング</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "My King",
+        "alternateName": ["My King｜私だけのベストランキング"],
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "iOS",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+        "url": "https://miryowasuke.github.io/my-king/",
+        "downloadUrl": "https://apps.apple.com/jp/app/my-king-%E7%A7%81%E3%81%A0%E3%81%91%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/id6784957380",
+        "publisher": { "@type": "Person", "name": "ryosuke miwa" },
+        "description": "My King は、なんとなくの「好き」を自分の順位で並べて、あとから眺められるランキングアプリです。ラーメン、映画、推し、旅行先など、好きなものを写真付きでコレクションできます。",
+        "featureList": [
+          "ドラッグで順位を並べ替え",
+          "写真・メモ・評価項目の登録（任意）",
+          "テキスト・画像で共有",
+          "ランキングのロック（Face ID / 画面ロック）",
+          "クラウド保存（メール / Apple / Google でログイン）"
+        ],
+        "privacyPolicy": "https://miryowasuke.github.io/my-king-privacy/privacy.html",
+        "termsOfService": "https://miryowasuke.github.io/my-king-privacy/terms.html"
+      }
+    </script>
+
     <style>
       :root {
-        --bg: #f7f7f5;
-        --card: #ffffff;
-        --text: #1a1a1a;
-        --muted: #5c5c5c;
-        --border: #e6e6e2;
-        --link: #8b6914;
+        /* gold palette (My King design system: primary #E8B923) */
+        --bg: #fbf8ef; /* warm white */
+        --card: rgba(255, 255, 255, 0.72);
+        --surface: rgba(255, 255, 255, 0.58);
+        --surface2: rgba(255, 255, 255, 0.46);
+        --text: rgba(45, 32, 20, 0.92);
+        --muted: rgba(73, 54, 37, 0.72);
+        --border: rgba(120, 86, 56, 0.18);
+        --accent: #e8b923; /* gold */
+        --accent2: #fff8e1; /* primaryLight */
+        --brand: #a87a00; /* deep gold for text */
       }
       * {
         box-sizing: border-box;
@@ -28,69 +72,703 @@
           ui-sans-serif,
           system-ui,
           -apple-system,
-          "Hiragino Sans",
-          "Noto Sans JP",
-          sans-serif;
-        background: var(--bg);
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          "Apple Color Emoji",
+          "Segoe UI Emoji";
+        background:
+          radial-gradient(
+            1200px 800px at 20% 10%,
+            rgba(232, 185, 35, 0.22),
+            transparent
+          ),
+          radial-gradient(
+            1100px 780px at 80% 0%,
+            rgba(232, 185, 35, 0.1),
+            transparent
+          ),
+          radial-gradient(
+            900px 700px at 50% 110%,
+            rgba(120, 86, 56, 0.08),
+            transparent
+          ),
+          var(--bg);
         color: var(--text);
-        line-height: 1.7;
+        line-height: 1.6;
       }
       a {
-        color: var(--link);
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
       }
       .wrap {
-        max-width: 720px;
+        max-width: 1060px;
         margin: 0 auto;
-        padding: 48px 20px 72px;
+        padding: 56px 20px 72px;
       }
-      .back {
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 36px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        min-width: 0;
+      }
+      .brandTitle {
+        white-space: nowrap;
+      }
+      .navUtils {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: block;
+        object-fit: cover;
+        background: linear-gradient(135deg, #ffffff 0%, #e8b923 100%);
+        box-shadow: 0 16px 45px rgba(232, 185, 35, 0.16);
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 999px;
         color: var(--muted);
         font-size: 14px;
       }
-      h1 {
-        margin: 28px 0 8px;
-        font-size: 32px;
-        letter-spacing: -0.3px;
-      }
-      .tagline {
-        margin: 0 0 20px;
+      .langLink {
+        font-size: 14px;
         color: var(--muted);
+        flex-shrink: 0;
+      }
+      .langLink:hover {
+        color: var(--text);
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+        align-items: start;
+        margin: 40px 0 28px;
+      }
+      .hero > div {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+      .recommend {
+        margin-top: 18px;
+        width: 100%;
+        max-width: none;
+        margin-left: 0;
+        margin-right: 0;
+      }
+      .hero h1 {
+        margin: 0 0 24px;
+        font-size: 44px;
+        line-height: 1.32;
+        letter-spacing: -0.4px;
+      }
+      .hero h1 .brandName {
+        color: var(--brand);
+        font-weight: 700;
+      }
+      .hero p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 17px;
+      }
+      .ctaRow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .ctaRow .btn {
+        height: 48px;
+        min-height: 48px;
+        flex-shrink: 0;
+      }
+      .ctaRow .storeBadgeLink {
+        height: 48px;
+        min-height: 48px;
+        max-height: 48px;
+        flex-shrink: 0;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 16px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        font-weight: 700;
+      }
+      .storeBadgeLink {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .btnPrimary {
+        border: 0;
+        color: rgba(255, 255, 255, 0.96);
+        background: linear-gradient(
+          135deg,
+          rgba(232, 185, 35, 0.95),
+          rgba(245, 166, 35, 0.95)
+        );
+        box-shadow: 0 18px 55px rgba(232, 185, 35, 0.22);
+      }
+      .storeBadge {
+        display: block;
+        height: 48px;
+        width: auto;
+        max-height: 48px;
+        object-fit: contain;
       }
       .card {
-        background: var(--card);
         border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 20px;
+        background: var(--card);
+        border-radius: 18px;
+        padding: 16px;
       }
-      .links {
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .cards h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+      }
+      .cards p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .panel {
+        border: 1px solid var(--border);
+        background: linear-gradient(
+          135deg,
+          rgba(232, 185, 35, 0.16),
+          rgba(255, 255, 255, 0.52)
+        );
+        border-radius: 22px;
+        padding: 18px;
+      }
+      .panelHeader {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .panelHeader h2 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: -0.2px;
+      }
+      .panelHeader p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .illusGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .illusCard {
+        border: 1px solid var(--border);
+        background: var(--card);
+        border-radius: 18px;
+        padding: 14px;
+      }
+      .illusImgWrap {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 16px;
+        padding: 10px;
+        display: grid;
+        place-items: center;
+      }
+      .illusImg {
+        width: 100%;
+        height: auto;
+        max-width: 260px;
+        display: block;
+      }
+      .illusTitle {
+        margin: 12px 0 4px;
+        font-weight: 800;
+        letter-spacing: -0.1px;
+      }
+      .illusText {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .section {
+        margin-top: 34px;
+      }
+      .section h2 {
+        margin: 0 0 12px;
+        font-size: 22px;
+        letter-spacing: -0.2px;
+      }
+      .list {
+        display: grid;
+        gap: 10px;
+      }
+      .item {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 14px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: var(--surface2);
+      }
+      .badge {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 10px;
+        background: rgba(232, 185, 35, 0.14);
+        border: 1px solid rgba(232, 185, 35, 0.28);
+        display: grid;
+        place-items: center;
+        color: #a87a00;
+        font-weight: 800;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .footer {
+        margin-top: 46px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 14px;
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 16px;
-        margin-top: 16px;
-        font-size: 14px;
+        gap: 14px;
+        justify-content: space-between;
+      }
+
+      /* screenshots */
+      .shotGrid {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        padding: 6px 2px 10px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .shotGrid::-webkit-scrollbar {
+        height: 10px;
+      }
+      .shotGrid::-webkit-scrollbar-thumb {
+        background: rgba(120, 86, 56, 0.22);
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+      }
+      .shotItem {
+        flex: 0 0 240px;
+        scroll-snap-align: start;
+        border: 1px solid var(--border);
+        background: var(--surface2);
+        border-radius: 18px;
+        padding: 10px;
+        text-decoration: none;
+      }
+      .shotItem:hover {
+        text-decoration: none;
+        border-color: rgba(120, 86, 56, 0.28);
+      }
+      .shotImg {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 14px;
+      }
+      .shotCap {
+        margin: 10px 4px 2px;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .illusRow {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 20px;
+        align-items: center;
+      }
+      .illusRow .illusImg {
+        max-width: 200px;
+        margin: 0 auto;
+      }
+      .steps {
+        display: grid;
+        gap: 10px;
+      }
+
+      @media (max-width: 920px) {
+        .illusRow {
+          grid-template-columns: 1fr;
+        }
+        .wrap {
+          padding: 40px 20px 56px;
+        }
+        .nav {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 16px;
+          margin-bottom: 28px;
+        }
+        .brand {
+          flex-shrink: 0;
+        }
+        .navUtils {
+          justify-content: flex-start;
+          align-items: center;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .illusGrid {
+          grid-template-columns: 1fr;
+        }
+        .grid2 {
+          grid-template-columns: 1fr;
+        }
+        .hero h1 {
+          font-size: 28px;
+        }
+      }
+
+      @media (min-width: 920px) {
+        /* 横長（改行させない） */
+        .hero h1 {
+          font-size: 40px;
+        }
+        .shotGrid {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          overflow: visible;
+          padding: 0;
+        }
+        .shotItem {
+          flex: initial;
+        }
       }
     </style>
   </head>
   <body>
     <div class="wrap">
-      <a class="back" href="../">アプリ一覧</a>
-      <main>
-        <h1>My King</h1>
-        <p class="tagline">私だけのベストランキング</p>
-        <div class="card">
-          <p>
-            好きなものを並べて、あなた基準で眺めるアプリです。ランキングと写真は、ログインした本人だけが読み書きできます。
-          </p>
-          <div class="links">
-            <a href="https://apps.apple.com/jp/app/id6784957380">App Store</a>
-            <a href="https://miryowasuke.github.io/my-king-privacy/privacy.html"
-              >プライバシーポリシー</a
-            >
-            <a href="https://miryowasuke.github.io/my-king-privacy/terms.html">利用規約</a>
-            <a href="mailto:mwrs5113@gmail.com">問い合わせ</a>
+      <header class="nav">
+        <div class="brand">
+          <img
+            class="logo"
+            src="../assets/my-king/icon.png"
+            alt="My King"
+            width="40"
+            height="40"
+            decoding="async"
+          />
+          <div>
+            <div class="brandTitle">My King</div>
+            <div class="muted" style="font-size: 13px">
+              私だけのベストランキング
+            </div>
           </div>
         </div>
+        <div class="navUtils">
+          <div class="pill">
+            <span aria-hidden="true">●</span>
+            <span>ランキング / コレクション / 好きなもの</span>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <h1>
+              <span class="brandName">My King</span
+              >は、なんとなくの「好き」を<br />自分の順位で並べるアプリです。
+            </h1>
+            <p>
+              好きなラーメン屋、何度も観た映画、推しのキャラクター。メモ帳に散らばりがちな「好き」を、ドラッグで並べて、写真付きで眺められます。
+              点数や長いレビューは要りません。並べていくうちに、自分の好みが少しずつ見えてきます。
+            </p>
+            <div class="ctaRow">
+              <a
+                class="storeBadgeLink"
+                href="https://apps.apple.com/jp/app/my-king-%E7%A7%81%E3%81%A0%E3%81%91%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/id6784957380"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="App Storeからダウンロード"
+              >
+                <img
+                  class="storeBadge"
+                  src="../assets/app-store-badge-ja.svg"
+                  alt="App Storeからダウンロード"
+                  width="131"
+                  height="48"
+                  loading="eager"
+                />
+              </a>
+              <a class="btn" href="#how">使い方を見る</a>
+              <a class="btn" href="#features">機能を見る</a>
+              <a class="btn" href="#faq">FAQ</a>
+            </div>
+
+            <div class="cards" aria-label="Highlights">
+              <div class="card">
+                <h3>ドラッグで並べるだけ</h3>
+                <p>長押しして動かすだけで順位が決まる。1位がひと目で分かります。</p>
+              </div>
+              <div class="card">
+                <h3>入力は名前だけでOK</h3>
+                <p>写真・メモ・評価項目は任意。思いついたときにサッと追加。</p>
+              </div>
+              <div class="card">
+                <h3>自分だけの殿堂に</h3>
+                <p>ランキングが増えるほど、好きなものが並ぶコレクションに育ちます。</p>
+              </div>
+            </div>
+
+            <aside class="card recommend">
+              <h2 style="margin: 0 0 8px; font-size: 18px">
+                こんな方におすすめ
+              </h2>
+              <div class="list" style="margin-top: 12px">
+            <div class="item">
+              <div class="badge">1</div>
+              <div>
+                <div style="font-weight: 700">好きなものをまとめて残したい</div>
+                <div class="muted">推し、グルメ、お土産、映画、本、旅行先などに。</div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="badge">2</div>
+              <div>
+                <div style="font-weight: 700">自分の好みを知りたい</div>
+                <div class="muted">並べてみると「本当はこっちが好きだった」に気づけます。</div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="badge">3</div>
+              <div>
+                <div style="font-weight: 700">人に見せずにこっそり楽しみたい</div>
+                <div class="muted">ロックしたランキングはホーム一覧から隠せます。</div>
+              </div>
+            </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="how" class="section" aria-label="使い方イメージ">
+          <div class="panel">
+            <div class="panelHeader">
+              <h2>使い方イメージ（3ステップ）</h2>
+              <p>作る → 並べる → 眺める。</p>
+            </div>
+            <div class="illusRow">
+              <div class="illusImgWrap">
+                <img
+                  class="illusImg"
+                  src="../assets/my-king/illustration.png"
+                  alt="チェックリストとペンのイラスト"
+                  width="579"
+                  height="752"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="steps">
+            <div class="item">
+              <div class="badge">1</div>
+              <div>
+                <div style="font-weight: 700">ランキングを作る</div>
+                <div class="muted">「作成」タブからタイトルと評価項目を入れて保存。</div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="badge">2</div>
+              <div>
+                <div style="font-weight: 700">アイテムを追加して並べる</div>
+                <div class="muted">名前を入れて追加。長押しで上下に動かして順位を決めます。</div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="badge">3</div>
+              <div>
+                <div style="font-weight: 700">あとから眺める・共有する</div>
+                <div class="muted">ホームでいつでも見返せます。テキストや1枚の画像で共有も。</div>
+              </div>
+            </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>機能</h2>
+          <div class="grid2">
+            <div class="item">
+              <div class="badge">✓</div>
+              <div>
+                <div style="font-weight: 700">ドラッグで並べ替え</div>
+                <div class="muted">三本線のハンドルを長押しして動かすだけ。保存すると順位が確定します。</div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="badge">✓</div>
+              <div>
+                <div style="font-weight: 700">写真・メモ・評価項目</div>
+                <div class="muted">必要なものだけ登録できます。入力は名前だけでも大丈夫。</div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="badge">✓</div>
+              <div>
+                <div style="font-weight: 700">テキスト・画像で共有</div>
+                <div class="muted">順位をテキストでコピー、または全順位を1枚の画像にして共有。</div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="badge">✓</div>
+              <div>
+                <div style="font-weight: 700">ランキングのロック</div>
+                <div class="muted">ホーム一覧から隠し、Face ID または端末の画面ロックで表示。専用パスワードは不要です。</div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="badge">✓</div>
+              <div>
+                <div style="font-weight: 700">クラウド保存</div>
+                <div class="muted">メール・Apple・Google のいずれかでログインして、データを保存します。</div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="badge">✓</div>
+              <div>
+                <div style="font-weight: 700">ヘルプ・FAQ</div>
+                <div class="muted">使い方はアプリ内のマイページ →「ヘルプ・FAQ」からも確認できます。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" class="section">
+          <h2>FAQ</h2>
+          <div class="list">
+            <div class="item">
+              <div class="badge">Q</div>
+              <div>
+                <div style="font-weight: 700">料金はかかりますか？</div>
+                <div class="muted">基本は無料で利用できます（ランキング5件、各ランキング20件まで）。Premium（¥500・買い切り）では、ランキング数とアイテム数の上限がなくなり、広告も非表示になります。購入済みなら「購入を復元」で戻せます。</div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="badge">Q</div>
+              <div>
+                <div style="font-weight: 700">データはどこに保存されますか？</div>
+                <div class="muted">Firebase（Google Cloud）のサーバーに保存されます。ランキングと写真は、ログインした本人だけが読み書きできます。なお、ロックは端末の画面ロックで表示を制御する機能で、データ自体の暗号化ではありません。</div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="badge">Q</div>
+              <div>
+                <div style="font-weight: 700">アカウントを削除したいです</div>
+                <div class="muted">マイページ最下部の「アカウントを削除」から削除できます。ランキングと画像は元に戻せないのでご注意ください。</div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="badge">Q</div>
+              <div>
+                <div style="font-weight: 700">プライバシーポリシー/利用規約は？</div>
+                <div class="muted"><a href="https://miryowasuke.github.io/my-king-privacy/privacy.html">プライバシーポリシー</a> / <a href="https://miryowasuke.github.io/my-king-privacy/terms.html">利用規約</a></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="card">
+            <h2 style="margin: 0 0 10px">ダウンロード</h2>
+            <p class="muted" style="margin: 0 0 14px">
+              iPhone/iPad向けに公開中です（iOS 16.4以降）。
+            </p>
+            <div class="ctaRow">
+              <a
+                class="storeBadgeLink"
+                href="https://apps.apple.com/jp/app/my-king-%E7%A7%81%E3%81%A0%E3%81%91%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/id6784957380"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="App Storeからダウンロード"
+              >
+                <img
+                  class="storeBadge"
+                  src="../assets/app-store-badge-ja.svg"
+                  alt="App Storeからダウンロード"
+                  width="131"
+                  height="48"
+                  loading="lazy"
+                />
+              </a>
+              <a class="btn" href="mailto:mwrs5113@gmail.com">問い合わせ</a>
+            </div>
+          </div>
+        </section>
       </main>
+
+      <footer class="footer">
+        <div>© 2026 My King</div>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap">
+          <a href="../">アプリ一覧</a>
+          <a href="https://miryowasuke.github.io/my-king-privacy/privacy.html">プライバシーポリシー</a>
+          <a href="https://miryowasuke.github.io/my-king-privacy/terms.html">利用規約</a>
+          <a href="https://apps.apple.com/jp/app/my-king-%E7%A7%81%E3%81%A0%E3%81%91%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/id6784957380">App Store</a>
+        </div>
+      </footer>
     </div>
   </body>
 </html>
