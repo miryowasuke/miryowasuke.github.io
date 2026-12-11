@@ -325,6 +325,23 @@
         color: var(--ink);
       }
 
+      .feature + .feature {
+        margin-top: 24px;
+      }
+      .app-icon.myking {
+        background: linear-gradient(135deg, #ffffff 0%, #e8b923 100%);
+      }
+      .shot.device {
+        background: linear-gradient(180deg, #fbf6e6 0%, #f6ecc8 100%);
+      }
+      .shot.device img {
+        width: 220px;
+        clip-path: none;
+        border: 7px solid #1c1c1e;
+        border-bottom: 0;
+        border-radius: 34px 34px 0 0;
+        box-shadow: 0 18px 40px rgba(35, 33, 30, 0.12);
+      }
       .more {
         margin-top: 32px;
       }
@@ -455,20 +472,42 @@
             </figure>
           </article>
 
-          <ul class="list more">
-            <li>
-              <a class="row" href="./my-king/">
-                <span class="row-main">
-                  <span class="row-title">My King</span>
-                  <span class="row-sub">好きなものを並べて、あとから眺めるアプリ</span>
-                </span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </a>
-              <div class="sub-actions">
-                <a href="https://apps.apple.com/jp/app/id6784957380">App Store ↗</a>
+          <article class="feature" aria-labelledby="myking-title">
+            <div class="feature-body">
+              <div class="app">
+                <img
+                  class="app-icon myking"
+                  src="./assets/my-king/icon.png"
+                  alt=""
+                  width="56"
+                  height="56"
+                />
+                <div>
+                  <h3 id="myking-title">My King</h3>
+                  <p>好きなものを並べて、あとから眺めるアプリ</p>
+                </div>
               </div>
-            </li>
-          </ul>
+              <ul class="tags" aria-label="対応プラットフォーム">
+                <li>iOS</li>
+              </ul>
+              <p class="lead">
+                好きなラーメン屋、何度も観た映画、推しのキャラクター。メモ帳に散らばりがちな「好き」を、ドラッグで並べて写真付きで眺められるアプリです。並べていくうちに、自分の好みが少しずつ見えてきます。
+              </p>
+              <div class="actions">
+                <a class="btn primary" href="https://apps.apple.com/jp/app/my-king-%E7%A7%81%E3%81%A0%E3%81%91%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/id6784957380">App Store</a>
+                <a class="btn" href="./my-king/">詳しく見る →</a>
+              </div>
+            </div>
+            <figure class="shot device">
+              <img
+                src="./assets/my-king/home.png"
+                alt="My King のホーム画面。お茶、旅行先、ラーメン、推しキャラなどのランキングが写真付きのグリッドで並んでいる"
+                width="600"
+                height="1304"
+                loading="lazy"
+              />
+            </figure>
+          </article>
         </section>
 
         <section class="fade" aria-labelledby="notes-title">

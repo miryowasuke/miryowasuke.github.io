@@ -323,6 +323,23 @@
         padding: 20px 0 0;
         margin: 0;
       }
+      .feature + .feature {
+        margin-top: 24px;
+      }
+      .app-icon.myking {
+        background: linear-gradient(135deg, #ffffff 0%, #e8b923 100%);
+      }
+      .shot.device {
+        background: linear-gradient(180deg, #fbf6e6 0%, #f6ecc8 100%);
+      }
+      .shot.device img {
+        width: 220px;
+        clip-path: none;
+        border: 7px solid #1c1c1e;
+        border-bottom: 0;
+        border-radius: 34px 34px 0 0;
+        box-shadow: 0 18px 40px rgba(35, 33, 30, 0.12);
+      }
       .more {
         margin-top: 32px;
       }
@@ -468,27 +485,49 @@
             </figure>
           </article>
 
-          <ul class="list more">
-            <li>
-              <a class="row" href="./my-king/">
-                <span class="row-main">
-                  <span class="row-title">My King</span>
-                  <span class="row-sub"
-                    >A private ranking app for the things you like, kept to look at later</span
-                  >
-                </span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </a>
+          <article class="feature" aria-labelledby="myking-title">
+            <div class="feature-body">
+              <div class="app">
+                <img
+                  class="app-icon myking"
+                  src="./assets/my-king/icon.png"
+                  alt=""
+                  width="56"
+                  height="56"
+                />
+                <div>
+                  <h3 id="myking-title">My King</h3>
+                  <p>A private ranking app for the things you like</p>
+                </div>
+              </div>
+              <ul class="tags" aria-label="Platforms">
+                <li>iOS</li>
+              </ul>
+              <p class="lead">
+                Your favorite ramen shops, movies you have watched again and again, characters you love. My King lets you drag your favorites into your own order and look back at them with photos. The more you rank, the better you see what you really like.
+              </p>
+              <div class="actions">
+                <a class="btn primary" href="https://apps.apple.com/jp/app/id6784957380">App Store</a>
+                <a class="btn" href="./my-king/">Learn more →</a>
+              </div>
               <div class="sub-actions">
-                <a href="https://apps.apple.com/jp/app/id6784957380">App Store ↗</a>
                 <a href="https://miryowasuke.github.io/my-king-privacy/privacy.html"
                   >Privacy Policy</a
                 >
                 <a href="https://miryowasuke.github.io/my-king-privacy/terms.html">Terms</a>
                 <a href="mailto:mwrs5113@gmail.com">Contact</a>
               </div>
-            </li>
-          </ul>
+            </div>
+            <figure class="shot device">
+              <img
+                src="./assets/my-king/home.png"
+                alt="My King home screen showing rankings such as tea, travel spots, ramen, and favorite characters in a photo grid"
+                width="600"
+                height="1304"
+                loading="lazy"
+              />
+            </figure>
+          </article>
         </section>
 
         <section class="fade" aria-labelledby="notes-title">
