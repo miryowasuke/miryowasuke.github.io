@@ -34,134 +34,480 @@
     </script>
     <style>
       :root {
-        --bg: #f7f7f5;
-        --card: #ffffff;
-        --text: #1a1a1a;
-        --muted: #5c5c5c;
-        --border: #e6e6e2;
-        --link: #8b6914;
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --ink: #23211e;
+        --muted: #77716a;
+        --faint: #a8a199;
+        --line: #e6e1d8;
+        --accent: #3b6e8f;
+        --radius: 20px;
       }
       * {
         box-sizing: border-box;
       }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
       body {
         margin: 0;
-        font-family:
-          ui-sans-serif,
-          system-ui,
-          -apple-system,
-          "Hiragino Sans",
-          "Noto Sans JP",
-          sans-serif;
         background: var(--bg);
-        color: var(--text);
-        line-height: 1.6;
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+          "Hiragino Sans", "Noto Sans JP",
+          "Yu Gothic", YuGothic, Meiryo, sans-serif;
+        font-size: 15px;
+        line-height: 1.9;
+        letter-spacing: 0.005em;
+        -webkit-font-smoothing: antialiased;
+      }
+      img {
+        display: block;
+        max-width: 100%;
       }
       a {
-        color: var(--link);
+        color: inherit;
+        text-decoration: none;
       }
-      .wrap {
-        max-width: 720px;
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+        border-radius: 6px;
+      }
+      .page {
+        max-width: 680px;
         margin: 0 auto;
-        padding: 48px 20px 72px;
+        padding: 24px 24px 72px;
       }
-      header {
+
+      /* header */
+      .bar {
         display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 16px;
-        margin-bottom: 36px;
+        justify-content: flex-end;
       }
       .lang {
+        font-size: 12px;
+        letter-spacing: 0.08em;
         color: var(--muted);
-        font-size: 14px;
+        padding: 6px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        transition: border-color 0.2s, color 0.2s;
       }
-      h1 {
-        margin: 0 0 8px;
-        font-size: 32px;
-        letter-spacing: -0.3px;
+      .lang:hover {
+        color: var(--ink);
+        border-color: var(--faint);
       }
-      .lead {
-        margin: 0 0 28px;
+
+      /* hero */
+      .hero {
+        text-align: center;
+        padding: 56px 0 72px;
+      }
+      .avatar {
+        width: 88px;
+        height: 88px;
+        margin: 0 auto;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--line);
+      }
+      .eyebrow {
+        margin: 32px 0 0;
+        font-size: 11px;
+        letter-spacing: 0.24em;
+        color: var(--faint);
+        text-transform: uppercase;
+      }
+      .hero h1 {
+        margin: 10px 0 0;
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        line-height: 1.4;
+      }
+      .hero h1 span {
+        display: block;
+        margin-top: 4px;
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0.12em;
         color: var(--muted);
+      }
+      .bio {
+        max-width: 30em;
+        margin: 28px auto 0;
+        color: var(--muted);
+      }
+
+      /* section */
+      section + section {
+        margin-top: 80px;
+      }
+      .label {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin: 0 0 20px;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+      }
+      .label small {
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.24em;
+        color: var(--faint);
+        text-transform: uppercase;
+      }
+
+      /* featured work */
+      .feature {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .feature-body {
+        padding: 28px 28px 8px;
       }
       .app {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 20px;
-        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
       }
-      .app h2 {
-        margin: 0 0 6px;
+      .app-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        flex: none;
+      }
+      .app h3 {
+        margin: 0;
         font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        line-height: 1.4;
       }
       .app p {
-        margin: 0 0 14px;
+        margin: 2px 0 0;
+        font-size: 13px;
         color: var(--muted);
+        line-height: 1.6;
       }
-      .links {
+      .tags {
+        display: flex;
+        gap: 6px;
+        margin: 20px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .tags li {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        background: var(--bg);
+        padding: 2px 10px;
+        border-radius: 999px;
+      }
+      .lead {
+        margin: 16px 0 0;
+      }
+      .actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 16px;
-        font-size: 14px;
+        gap: 8px;
+        margin: 24px 0 0;
       }
-      footer {
-        margin-top: 36px;
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        transition: background 0.2s, border-color 0.2s, color 0.2s;
+      }
+      .btn:hover {
+        border-color: var(--faint);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg);
+      }
+      .btn.primary:hover {
+        background: #3d3a35;
+      }
+      .shot {
+        margin: 28px 0 0;
+        padding: 32px 28px 0;
+        background: linear-gradient(180deg, #eef2f4 0%, #e4ebef 100%);
+        display: flex;
+        justify-content: center;
+        height: 360px;
+        overflow: hidden;
+      }
+      .shot img {
+        width: 230px;
+        height: auto;
+        align-self: flex-start;
+        clip-path: inset(0.5% 1.1% 0 1.1% round 14% / 7%);
+      }
+
+      /* list rows */
+      .list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--line);
+      }
+      .list li {
+        border-bottom: 1px solid var(--line);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 4px;
+        transition: padding 0.25s;
+      }
+      .row:hover {
+        padding-left: 10px;
+      }
+      .row-main {
+        flex: 1;
+        min-width: 0;
+      }
+      .row-title {
+        display: block;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+      .row-sub {
+        display: block;
+        font-size: 13px;
         color: var(--muted);
-        font-size: 14px;
+        line-height: 1.7;
+      }
+      .arrow {
+        flex: none;
+        color: var(--faint);
+        transition: color 0.2s, transform 0.25s;
+      }
+      .row:hover .arrow {
+        color: var(--ink);
+        transform: translate(2px, -2px);
+      }
+      .sub-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        padding: 0 4px 20px;
+        margin-top: -8px;
+        font-size: 13px;
+      }
+      .sub-actions a {
+        color: var(--muted);
+        border-bottom: 1px solid var(--line);
+      }
+      .sub-actions a:hover {
+        color: var(--ink);
+      }
+
+      .feature .sub-actions {
+        padding: 20px 0 0;
+        margin: 0;
+      }
+      .more {
+        margin-top: 32px;
+      }
+      .note {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      footer {
+        margin-top: 96px;
+        text-align: center;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        color: var(--faint);
+      }
+
+      /* entrance */
+      @media (prefers-reduced-motion: no-preference) {
+        .fade {
+          animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+        .fade:nth-child(2) { animation-delay: 0.08s; }
+        .fade:nth-child(3) { animation-delay: 0.16s; }
+        .fade:nth-child(4) { animation-delay: 0.24s; }
+        @keyframes rise {
+          from {
+            opacity: 0;
+            transform: translateY(12px);
+          }
+        }
+      }
+
+      @media (max-width: 560px) {
+        .page {
+          padding: 16px 20px 56px;
+        }
+        .hero {
+          padding: 40px 0 56px;
+        }
+        .hero h1 {
+          font-size: 26px;
+        }
+        section + section {
+          margin-top: 64px;
+        }
+        .feature-body {
+          padding: 24px 20px 4px;
+        }
+        .shot {
+          height: 320px;
+          padding: 28px 20px 0;
+        }
+        .shot img {
+          width: 210px;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <header>
-        <div>Ryosuke Miwa</div>
-        <a class="lang" href="./">日本語</a>
+    <div class="page">
+      <div class="bar">
+        <a class="lang" href="./" hreflang="ja" lang="ja">日本語</a>
+      </div>
+
+      <header class="hero fade">
+        <img
+          class="avatar"
+          src="./assets/misuke-avatar.jpg"
+          alt=""
+          width="88"
+          height="88"
+        />
+        <p class="eyebrow">Indie Developer · Sapporo</p>
+        <h1>Ryosuke Miwa<span>misuke</span></h1>
+        <p class="bio">
+          I build web and mobile apps in Sapporo, Japan. On my own, I make
+          small apps that take the hassle out of everyday chores I tend to put
+          off.
+        </p>
       </header>
+
       <main>
-        <h1>Apps</h1>
-        <p class="lead">Apps I design and publish independently.</p>
+        <section class="fade" aria-labelledby="works-title">
+          <h2 class="label" id="works-title">Apps<small>Works</small></h2>
 
-        <article class="app">
-          <h2>Chirastock</h2>
-          <p>
-            A household inventory app you can share with family. Check daily
-            essentials in three simple levels.
-          </p>
-          <div class="links">
-            <a href="./chirastock/en.html">About</a>
-            <a href="https://apps.apple.com/us/app/chirastock/id6756490212">App Store</a>
-            <a
-              href="https://play.google.com/store/apps/details?id=com.chirastock.mobile&hl=en"
-              >Google Play</a
-            >
-            <a href="https://miryowasuke.github.io/chirastock-privacy/privacy-en.html"
-              >Privacy Policy</a
-            >
-            <a
-              href="https://miryowasuke.github.io/chirastock-privacy/terms-of-service-en.html"
-              >Terms of Service</a
-            >
-            <a href="mailto:chirastock.miwa@gmail.com">Contact</a>
-          </div>
-        </article>
+          <article class="feature" aria-labelledby="chirastock-title">
+            <div class="feature-body">
+              <div class="app">
+                <img
+                  class="app-icon"
+                  src="./assets/screenshots/Icon_chirastock.png"
+                  alt=""
+                  width="56"
+                  height="56"
+                />
+                <div>
+                  <h3 id="chirastock-title">Chirastock</h3>
+                  <p>A household inventory app you share with family</p>
+                </div>
+              </div>
+              <ul class="tags" aria-label="Platforms">
+                <li>iOS</li>
+                <li>Android</li>
+              </ul>
+              <p class="lead">
+                "Do we still have detergent at home?" I made Chirastock for
+                that moment in the store. Just change an item's color as it
+                runs low. Your family shares the same list, so everyone knows
+                what to buy next.
+              </p>
+              <div class="actions">
+                <a
+                  class="btn primary"
+                  href="https://apps.apple.com/us/app/chirastock/id6756490212"
+                  >App Store</a
+                >
+                <a
+                  class="btn"
+                  href="https://play.google.com/store/apps/details?id=com.chirastock.mobile&amp;hl=en"
+                  >Google Play</a
+                >
+              </div>
+              <div class="sub-actions">
+                <a href="./chirastock/en.html">About</a>
+                <a href="https://miryowasuke.github.io/chirastock-privacy/privacy-en.html"
+                  >Privacy Policy</a
+                >
+                <a
+                  href="https://miryowasuke.github.io/chirastock-privacy/terms-of-service-en.html"
+                  >Terms of Service</a
+                >
+                <a href="mailto:chirastock.miwa@gmail.com">Contact</a>
+              </div>
+            </div>
+            <figure class="shot">
+              <img
+                src="./assets/screenshots/chirastock-inventory.png"
+                alt="Chirastock inventory list. Items in stock are blue, running low are yellow, and out of stock are red."
+                width="1004"
+                height="2032"
+                loading="lazy"
+              />
+            </figure>
+          </article>
 
-        <article class="app">
-          <h2>My King</h2>
-          <p>A private ranking app for the things you like, kept to look at later.</p>
-          <div class="links">
-            <a href="./my-king/">About</a>
-            <a href="https://apps.apple.com/jp/app/id6784957380">App Store</a>
-            <a href="https://miryowasuke.github.io/my-king-privacy/privacy.html"
-              >Privacy Policy</a
-            >
-            <a href="https://miryowasuke.github.io/my-king-privacy/terms.html">Terms</a>
-            <a href="mailto:mwrs5113@gmail.com">Contact</a>
-          </div>
-        </article>
+          <ul class="list more">
+            <li>
+              <a class="row" href="./my-king/">
+                <span class="row-main">
+                  <span class="row-title">My King</span>
+                  <span class="row-sub"
+                    >A private ranking app for the things you like, kept to look at later</span
+                  >
+                </span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+              <div class="sub-actions">
+                <a href="https://apps.apple.com/jp/app/id6784957380">App Store ↗</a>
+                <a href="https://miryowasuke.github.io/my-king-privacy/privacy.html"
+                  >Privacy Policy</a
+                >
+                <a href="https://miryowasuke.github.io/my-king-privacy/terms.html">Terms</a>
+                <a href="mailto:mwrs5113@gmail.com">Contact</a>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="fade" aria-labelledby="notes-title">
+          <h2 class="label" id="notes-title">Dev notes<small>Notes</small></h2>
+          <ul class="list">
+            <li>
+              <a class="row" href="https://x.com/misuke289498">
+                <span class="row-main">
+                  <span class="row-title">I post development updates on X</span>
+                  <span class="row-sub">@misuke289498 · mostly in Japanese</span>
+                </span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </section>
       </main>
-      <footer>© 2026 Ryosuke Miwa</footer>
+
+      <footer>© 2026 Ryosuke Miwa · Made in Sapporo</footer>
     </div>
   </body>
 </html>
