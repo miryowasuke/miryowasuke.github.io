@@ -53,8 +53,8 @@
 .illusRow { align-items: center; }
 .illusTitle, .itemTitle, summary { font-weight: 600; font-size: 18px; }
 .illusTitle { margin: 16px 0 4px; }
-.illusImg { max-height: 300px; margin: auto; }
-.illusGrid .illusImg { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.illusImg { width: auto; max-height: 300px; margin: auto; object-fit: contain; }
+.illusGrid .illusImg { width: 100%; aspect-ratio: 1; }
 .item + .item { margin-top: 24px; }
 .grid2 .item { margin: 0; }
 .steps .item { display: flex; gap: 16px; }
