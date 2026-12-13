@@ -69,482 +69,27 @@
       }
     </script>
 
-    <style>
-      :root {
-        /* warm orange-gold palette (based on screenshots) */
-        --bg: #fbf4e6; /* cream */
-        --card: rgba(255, 255, 255, 0.72);
-        --surface: rgba(255, 255, 255, 0.58);
-        --surface2: rgba(255, 255, 255, 0.46);
-        --text: rgba(45, 32, 20, 0.92);
-        --muted: rgba(73, 54, 37, 0.72);
-        --border: rgba(120, 86, 56, 0.18);
-        --accent: #ff7a1a; /* orange */
-        --accent2: #ffc86b; /* soft gold */
-        --brand: #d96a14; /* grounded orange - slightly brighter */
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        font-family:
-          ui-sans-serif,
-          system-ui,
-          -apple-system,
-          Segoe UI,
-          Roboto,
-          Helvetica,
-          Arial,
-          "Apple Color Emoji",
-          "Segoe UI Emoji";
-        background:
-          radial-gradient(
-            1200px 800px at 20% 10%,
-            rgba(255, 200, 107, 0.22),
-            transparent
-          ),
-          radial-gradient(
-            1100px 780px at 80% 0%,
-            rgba(255, 122, 26, 0.1),
-            transparent
-          ),
-          radial-gradient(
-            900px 700px at 50% 110%,
-            rgba(120, 86, 56, 0.08),
-            transparent
-          ),
-          var(--bg);
-        color: var(--text);
-        line-height: 1.6;
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      a:hover {
-        text-decoration: underline;
-      }
-      .wrap {
-        max-width: 1060px;
-        margin: 0 auto;
-        padding: 56px 20px 72px;
-      }
-      .nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 36px;
-      }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-weight: 700;
-        letter-spacing: 0.2px;
-        min-width: 0;
-      }
-      .brandTitle {
-        white-space: nowrap;
-      }
-      .navUtils {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .logo {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        display: block;
-        object-fit: cover;
-        background: linear-gradient(
-          135deg,
-          rgba(255, 122, 26, 0.95),
-          rgba(255, 183, 74, 0.95)
-        );
-        box-shadow: 0 16px 45px rgba(255, 122, 26, 0.16);
-      }
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 14px;
-        border: 1px solid var(--border);
-        background: var(--surface);
-        border-radius: 999px;
-        color: var(--muted);
-        font-size: 14px;
-      }
-      .langLink {
-        font-size: 14px;
-        color: var(--muted);
-        flex-shrink: 0;
-      }
-      .langLink:hover {
-        color: var(--text);
-      }
-      .hero {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 22px;
-        align-items: start;
-        margin: 40px 0 28px;
-      }
-      .hero > div {
-        width: 100%;
-        min-width: 0;
-        box-sizing: border-box;
-      }
-      .recommend {
-        margin-top: 18px;
-        width: 100%;
-        max-width: none;
-        margin-left: 0;
-        margin-right: 0;
-      }
-      .hero h1 {
-        margin: 0 0 24px;
-        font-size: 44px;
-        line-height: 1.32;
-        letter-spacing: -0.4px;
-      }
-      .hero h1 .brandName {
-        color: var(--brand);
-        font-weight: 700;
-      }
-      .hero p {
-        margin: 0 0 18px;
-        color: var(--muted);
-        font-size: 17px;
-      }
-      .ctaRow {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-top: 10px;
-      }
-      .ctaRow .btn {
-        height: 48px;
-        min-height: 48px;
-        flex-shrink: 0;
-      }
-      .ctaRow .storeBadgeLink {
-        height: 48px;
-        min-height: 48px;
-        max-height: 48px;
-        flex-shrink: 0;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        padding: 0 16px;
-        border-radius: 14px;
-        border: 1px solid var(--border);
-        background: var(--surface);
-        font-weight: 700;
-      }
-      .storeBadgeLink {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .btnPrimary {
-        border: 0;
-        color: rgba(255, 255, 255, 0.96);
-        background: linear-gradient(
-          135deg,
-          rgba(255, 122, 26, 0.95),
-          rgba(255, 183, 74, 0.95)
-        );
-        box-shadow: 0 18px 55px rgba(255, 122, 26, 0.22);
-      }
-      .storeBadge {
-        display: block;
-        height: 48px;
-        width: auto;
-        max-height: 48px;
-        object-fit: contain;
-      }
-      .card {
-        border: 1px solid var(--border);
-        background: var(--card);
-        border-radius: 18px;
-        padding: 16px;
-      }
-      .cards {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-        margin-top: 18px;
-      }
-      .cards h3 {
-        margin: 0 0 6px;
-        font-size: 16px;
-      }
-      .cards p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 14px;
-      }
-      .panel {
-        border: 1px solid var(--border);
-        background: linear-gradient(
-          135deg,
-          rgba(255, 200, 107, 0.16),
-          rgba(255, 255, 255, 0.52)
-        );
-        border-radius: 22px;
-        padding: 18px;
-      }
-      .panelHeader {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-bottom: 12px;
-      }
-      .panelHeader h2 {
-        margin: 0;
-        font-size: 22px;
-        letter-spacing: -0.2px;
-      }
-      .panelHeader p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 14px;
-      }
-      .illusGrid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-      }
-      .illusCard {
-        border: 1px solid var(--border);
-        background: var(--card);
-        border-radius: 18px;
-        padding: 14px;
-      }
-      .illusImgWrap {
-        border: 1px solid var(--border);
-        background: rgba(255, 255, 255, 0.6);
-        border-radius: 16px;
-        padding: 10px;
-        display: grid;
-        place-items: center;
-      }
-      .illusImg {
-        width: 100%;
-        height: auto;
-        max-width: 260px;
-        display: block;
-      }
-      .illusTitle {
-        margin: 12px 0 4px;
-        font-weight: 800;
-        letter-spacing: -0.1px;
-      }
-      .illusText {
-        margin: 0;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.5;
-      }
-      .section {
-        margin-top: 34px;
-      }
-      .section h2 {
-        margin: 0 0 12px;
-        font-size: 22px;
-        letter-spacing: -0.2px;
-      }
-      .list {
-        display: grid;
-        gap: 10px;
-      }
-      .item {
-        display: flex;
-        gap: 12px;
-        align-items: flex-start;
-        padding: 14px;
-        border-radius: 16px;
-        border: 1px solid var(--border);
-        background: var(--surface2);
-      }
-      .badge {
-        flex: none;
-        width: 28px;
-        height: 28px;
-        border-radius: 10px;
-        background: rgba(255, 122, 26, 0.14);
-        border: 1px solid rgba(255, 122, 26, 0.28);
-        display: grid;
-        place-items: center;
-        color: rgba(255, 183, 74, 0.98);
-        font-weight: 800;
-      }
-      .muted {
-        color: var(--muted);
-      }
-      .grid2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-      }
-      .footer {
-        margin-top: 46px;
-        padding-top: 18px;
-        border-top: 1px solid var(--border);
-        color: var(--muted);
-        font-size: 14px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-        justify-content: space-between;
-      }
-
-      /* screenshots */
-      .shotGrid {
-        display: flex;
-        gap: 14px;
-        overflow-x: auto;
-        padding: 6px 2px 10px;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-      }
-      .shotGrid::-webkit-scrollbar {
-        height: 10px;
-      }
-      .shotGrid::-webkit-scrollbar-thumb {
-        background: rgba(120, 86, 56, 0.22);
-        border-radius: 999px;
-        border: 2px solid transparent;
-        background-clip: padding-box;
-      }
-      .shotItem {
-        flex: 0 0 240px;
-        scroll-snap-align: start;
-        border: 1px solid var(--border);
-        background: var(--surface2);
-        border-radius: 18px;
-        padding: 10px;
-        text-decoration: none;
-      }
-      .shotItem:hover {
-        text-decoration: none;
-        border-color: rgba(120, 86, 56, 0.28);
-      }
-      .shotImg {
-        width: 100%;
-        height: auto;
-        display: block;
-        border-radius: 14px;
-      }
-      .shotCap {
-        margin: 10px 4px 2px;
-        font-size: 13px;
-        color: var(--muted);
-        line-height: 1.45;
-      }
-
-      @media (max-width: 920px) {
-        .wrap {
-          padding: 40px 20px 56px;
-        }
-        .nav {
-          flex-direction: column;
-          align-items: stretch;
-          gap: 16px;
-          margin-bottom: 28px;
-        }
-        .brand {
-          flex-shrink: 0;
-        }
-        .navUtils {
-          justify-content: flex-start;
-          align-items: center;
-        }
-        .hero {
-          grid-template-columns: 1fr;
-        }
-        .cards {
-          grid-template-columns: 1fr;
-        }
-        .illusGrid {
-          grid-template-columns: 1fr;
-        }
-        .grid2 {
-          grid-template-columns: 1fr;
-        }
-        .hero h1 {
-          font-size: 28px;
-        }
-      }
-
-      @media (min-width: 920px) {
-        /* 横長（改行させない） */
-        .hero h1 {
-          white-space: nowrap;
-          font-size: 40px;
-        }
-        .shotGrid {
-          display: grid;
-          grid-template-columns: repeat(5, 1fr);
-          overflow: visible;
-          padding: 0;
-        }
-        .shotItem {
-          flex: initial;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="../assets/base.css" />
+    <link rel="stylesheet" href="../assets/app-page.css" />
   </head>
-  <body>
+  <body class="chirastock">
     <div class="wrap">
       <header class="nav">
         <div class="brand">
-          <img
-            class="logo"
-            src="../assets/screenshots/Icon_chirastock.png"
-            alt="チラストック"
-            width="40"
-            height="40"
-            decoding="async"
-          />
-          <div>
-            <div class="brandTitle">チラストック</div>
-            <div class="muted" style="font-size: 13px">
-              家族で共有する在庫管理アプリ
-            </div>
-          </div>
+          <img class="logo" src="../assets/screenshots/Icon_chirastock.png" width="40" height="40" alt="" />
+          チラストック
         </div>
-        <div class="navUtils">
+        <nav class="navUtils">
+          <a href="../">アプリ一覧</a>
           <a class="langLink" href="./en.html">English</a>
-          <div class="pill">
-            <span aria-hidden="true">●</span>
-            <span>在庫管理 / ストック管理 / 買い物 / 共有</span>
-          </div>
-        </div>
+        </nav>
       </header>
 
       <main>
         <section class="hero">
           <div>
-            <h1>
-              <span class="brandName">チラストック</span
-              >は、「まだあったっけ？」をなくす、<br />家族で共有する在庫管理アプリです。
-            </h1>
-            <p>
-              洗剤やトイレットペーパー、食品のストックなど、家の中って意外と「把握しづらい」もの。
-              チラストックなら、3段階の色分けでサッと確認できて、家族や同居人とも共有できます。
-              買い忘れや重複購入が減るだけで、買い物がちょっとラクになります。
-            </p>
+            <h1>洗剤、家に<span>まだあったっけ？</span></h1>
+            <p>買い物の途中で、家にある日用品を確認。家族で同じ一覧を使えば、誰かが買い足した洗剤も、残り少ないトイレットペーパーも、色でわかります。</p>
             <div class="ctaRow">
               <a
                 class="storeBadgeLink"
@@ -578,53 +123,43 @@
                   loading="eager"
                 />
               </a>
-              <a class="btn" href="#screenshots">スクショを見る</a>
-              <a class="btn" href="#features">機能を見る</a>
+            </div>
+            <nav class="jump">
+              <a href="#how">使い方</a>
+              <a class="btn" href="#screenshots">画面</a>
+              <a class="btn" href="#features">機能</a>
               <a class="btn" href="#faq">FAQ</a>
-            </div>
+            </nav>
+          </div>
+          <figure class="shot">
+            <img src="../assets/screenshots/chirastock-inventory.png" alt="日用品の在庫を青・黄・赤で区別した一覧" fetchpriority="high" />
+          </figure>
+        </section>
 
-            <div class="cards" aria-label="Highlights">
-              <div class="card">
-                <h3>3段階で直感管理</h3>
-                <p>在庫あり / 残り少 / 在庫なし を色分けでわかりやすく。</p>
-              </div>
-              <div class="card">
-                <h3>共有でズレが減る</h3>
-                <p>「買った？」「まだある？」のやり取りが減ってスッキリ。</p>
-              </div>
-              <div class="card">
-                <h3>補充がスムーズ</h3>
-                <p>在庫切れ時はECサイトへワンタップ（URL登録）で迷わない。</p>
-              </div>
-            </div>
-
-            <aside class="card recommend">
-              <h2 style="margin: 0 0 8px; font-size: 18px">
+        <aside class="recommend">
+              <h2>
                 こんな方におすすめ
               </h2>
-              <div class="list" style="margin-top: 12px">
+              <div class="list">
                 <div class="item">
-                  <div class="badge">1</div>
                   <div>
-                    <div style="font-weight: 700">家族で在庫を共有したい</div>
+                    <div class="itemTitle">家族で在庫を共有したい</div>
                     <div class="muted">
                       誰かが買った/使い切ったがすぐわかる。
                     </div>
                   </div>
                 </div>
                 <div class="item">
-                  <div class="badge">2</div>
                   <div>
-                    <div style="font-weight: 700">
+                    <div class="itemTitle">
                       買い忘れ・重複購入を減らしたい
                     </div>
                     <div class="muted">買い物前にサッと在庫確認。</div>
                   </div>
                 </div>
                 <div class="item">
-                  <div class="badge">3</div>
                   <div>
-                    <div style="font-weight: 700">
+                    <div class="itemTitle">
                       日用品の補充をラクにしたい
                     </div>
                     <div class="muted">洗剤、紙類、シャンプーなどに最適。</div>
@@ -632,15 +167,10 @@
                 </div>
               </div>
             </aside>
-          </div>
-        </section>
 
-        <section class="section" aria-label="使い方イメージ">
+        <section id="how" class="section" aria-label="使い方イメージ">
           <div class="panel">
-            <div class="panelHeader">
-              <h2>使い方イメージ（3ステップ）</h2>
-              <p>確認 → 共有 → 買い足しをスムーズに。</p>
-            </div>
+            <h2>使い方</h2>
 
             <div class="illusGrid" aria-label="Onboarding illustrations">
               <div class="illusCard">
@@ -694,7 +224,7 @@
 
         <section id="screenshots" class="section">
           <h2>スクリーンショット</h2>
-          <p class="muted" style="margin: 0 0 12px">
+          <p class="muted">
             主要画面をまとめました（タップで拡大表示できます）。
           </p>
 
@@ -781,39 +311,35 @@
         </section>
 
         <section id="features" class="section">
-          <h2>機能（在庫管理アプリとしてできること）</h2>
+          <h2>機能</h2>
           <div class="grid2">
             <div class="item">
-              <div class="badge">✓</div>
               <div>
-                <div style="font-weight: 700">3段階の在庫管理</div>
+                <div class="itemTitle">3段階の在庫管理</div>
                 <div class="muted">
                   在庫状態を直感的に切り替え。家族全員が同じルールで運用できます。
                 </div>
               </div>
             </div>
             <div class="item">
-              <div class="badge">✓</div>
               <div>
-                <div style="font-weight: 700">グループ管理</div>
+                <div class="itemTitle">グループ管理</div>
                 <div class="muted">
                   キッチン/洗面所/リビングなど、場所や用途別に在庫を分けて管理。
                 </div>
               </div>
             </div>
             <div class="item">
-              <div class="badge">✓</div>
               <div>
-                <div style="font-weight: 700">ECサイト連携</div>
+                <div class="itemTitle">ECサイト連携</div>
                 <div class="muted">
                   商品にURLを登録しておけば、在庫切れ時に購入ページへ。
                 </div>
               </div>
             </div>
             <div class="item">
-              <div class="badge">✓</div>
               <div>
-                <div style="font-weight: 700">商品画像・メモ</div>
+                <div class="itemTitle">商品画像・メモ</div>
                 <div class="muted">
                   写真で一目で判別。補足メモも残せます（サイズ/型番など）。
                 </div>
@@ -823,37 +349,20 @@
         </section>
 
         <section id="faq" class="section">
-          <h2>FAQ</h2>
+          <h2>よくある質問</h2>
           <div class="list">
-            <div class="item">
-              <div class="badge">Q</div>
-              <div>
-                <div style="font-weight: 700">料金はかかりますか？</div>
-                <div class="muted">
-                  基本は無料で利用できます（商品20個・グループ1個まで）。Premiumプラン（アプリ内課金）では、商品50個・グループ10個まで利用でき、バナー・全画面広告も非表示になります。
-                </div>
-              </div>
-            </div>
-            <div class="item">
-              <div class="badge">Q</div>
-              <div>
-                <div style="font-weight: 700">
-                  データはどこに保存されますか？
-                </div>
-                <div class="muted">
-                  Firebase（Google
-                  Cloud）のサーバーに保存されます。認証済みユーザーのみアクセスできるよう制御しています。
-                </div>
-              </div>
-            </div>
-            <div class="item">
-              <div class="badge">Q</div>
-              <div>
-                <div style="font-weight: 700">
-                  プライバシーポリシー/利用規約は？
-                </div>
-                <div class="muted">
-                  <a
+            <details>
+              <summary>料金はかかりますか？</summary>
+              <div class="muted">基本は無料で利用できます（商品20個・グループ1個まで）。Premiumプラン（アプリ内課金）では、商品50個・グループ10個まで利用でき、バナー・全画面広告も非表示になります。</div>
+            </details>
+            <details>
+              <summary>データはどこに保存されますか？</summary>
+              <div class="muted">Firebase（Google
+                  Cloud）のサーバーに保存されます。認証済みユーザーのみアクセスできるよう制御しています。</div>
+            </details>
+            <details>
+              <summary>プライバシーポリシー/利用規約は？</summary>
+              <div class="muted"><a
                     href="https://miryowasuke.github.io/chirastock-privacy/privacy"
                     >プライバシーポリシー</a
                   >
@@ -861,17 +370,15 @@
                   <a
                     href="https://miryowasuke.github.io/chirastock-privacy/terms-of-service"
                     >利用規約</a
-                  >
-                </div>
-              </div>
-            </div>
+                  ></div>
+            </details>
           </div>
         </section>
 
-        <section class="section">
+        <section class="section download">
           <div class="card">
-            <h2 style="margin: 0 0 10px">ダウンロード</h2>
-            <p class="muted" style="margin: 0 0 14px">
+            <h2>ダウンロード</h2>
+            <p class="muted">
               iPhone/iPad・Android向けに公開中です。
             </p>
             <div class="ctaRow">
@@ -917,7 +424,7 @@
 
       <footer class="footer">
         <div>© 2026 チラストック</div>
-        <div style="display: flex; gap: 14px; flex-wrap: wrap">
+        <div>
           <a href="../">アプリ一覧</a>
           <a href="https://miryowasuke.github.io/chirastock-privacy/privacy"
             >プライバシーポリシー</a

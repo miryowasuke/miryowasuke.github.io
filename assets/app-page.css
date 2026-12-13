@@ -1,0 +1,97 @@
+.nav, .brand, .navUtils, .ctaRow, .footer div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.nav {
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-size: 20px; font-weight: 600; gap: 12px; }
+.navUtils, .btn { font-size: 14px; }
+.navUtils a, .btn { padding: 8px 0; }
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 48%;
+  align-items: center;
+  gap: 6%;
+  padding: 48px 0 64px;
+}
+.hero h1 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.5;
+}
+.hero h1 span { display: block; color: var(--accent); }
+.hero p { max-width: 30em; margin: 20px 0 32px; }
+.hero .shot { padding-bottom: 40px; }
+.hero .shot img { width: min(72%, 256px); }
+.ctaRow { gap: 12px; }
+.storeBadge { height: 44px; width: auto; }
+.storeBadgeLink:hover { opacity: .8; }
+.muted, .illusText, .shotCap { color: var(--muted); }
+.section, .recommend {
+  border-top: 1px solid var(--line);
+  padding: 56px 0;
+}
+.section h2, .recommend h2 { margin-bottom: 28px; }
+.recommend, #faq, #features {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  gap: 24px;
+}
+.recommend h2 { font-size: 22px; }
+.grid2, .illusRow, .illusGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 40px;
+}
+.illusGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.illusRow { align-items: center; }
+.illusTitle, .itemTitle, summary { font-weight: 600; font-size: 18px; }
+.illusTitle { margin: 16px 0 4px; }
+.illusImg { max-height: 300px; margin: auto; }
+.illusGrid .illusImg { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.item + .item { margin-top: 24px; }
+.grid2 .item { margin: 0; }
+.steps .item { display: flex; gap: 16px; }
+.badge { color: var(--accent); font-size: 20px; }
+.faces { display: flex; gap: 12%; justify-content: center; align-items: center; padding: 40px 0; background: var(--wash); border-radius: 12px; }
+.faces figure { width: 30%; text-align: center; }
+.faces img { margin: 0 auto 12px; }
+.shotGrid { display: flex; gap: 16px; overflow-x: auto; padding: 8px 8px 20px; margin: 16px -8px 0; }
+.shotItem { flex: 1 0 168px; text-decoration: none; }
+.shotItem:hover .shotCap { text-decoration: underline; }
+.shotImg { width: 100%; border-radius: 8px; }
+.shotCap { font-size: 14px; margin-top: 12px; }
+details { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; padding: 16px 0; color: var(--accent); }
+details:first-child summary { padding-top: 0; }
+details .muted { padding: 0 0 20px; }
+.download { background: var(--wash); padding: 40px; border-radius: 12px; border: 0; }
+.download h2 { margin-bottom: 8px; }
+.download .ctaRow { margin-top: 20px; }
+@media (max-width: 960px) {
+  .recommend, #faq, #features { display: block; }
+}
+@media (max-width: 760px) {
+  .nav { padding: 12px 0; }
+  .brand { font-size: 17px; gap: 8px; }
+  .navUtils { gap: 12px; }
+  .hero, .illusRow, .illusGrid, .grid2 { grid-template-columns: 1fr; gap: 32px; }
+  .hero { padding: 36px 0; }
+  .hero h1 { font-size: clamp(26px, 7.5vw, 36px); }
+  .hero p { margin: 16px 0 24px; }
+  .hero .shot { padding-bottom: 24px; }
+  .section, .recommend { padding: 36px 0; }
+  .download { padding: 24px 16px; }
+  .storeBadge { height: clamp(36px, 10vw, 44px); }
+  .illusImg { max-height: 240px; }
+  .section h2, .recommend h2 { margin-bottom: 20px; }
+  .itemTitle, summary { font-size: 17px; }
+}
+.jump { display: flex; gap: 4px 20px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; }
+.jump a { padding: 8px 0; }

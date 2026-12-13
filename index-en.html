@@ -32,371 +32,8 @@
         "url": "https://miryowasuke.github.io/"
       }
     </script>
-    <style>
-      :root {
-        --bg: #f7f5f0;
-        --surface: #ffffff;
-        --ink: #23211e;
-        --muted: #77716a;
-        --faint: #a8a199;
-        --line: #e6e1d8;
-        --accent: #3b6e8f;
-        --radius: 20px;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html {
-        -webkit-text-size-adjust: 100%;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
-          "Hiragino Sans", "Noto Sans JP",
-          "Yu Gothic", YuGothic, Meiryo, sans-serif;
-        font-size: 15px;
-        line-height: 1.9;
-        letter-spacing: 0.005em;
-        -webkit-font-smoothing: antialiased;
-      }
-      img {
-        display: block;
-        max-width: 100%;
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      a:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 4px;
-        border-radius: 6px;
-      }
-      .page {
-        max-width: 680px;
-        margin: 0 auto;
-        padding: 24px 24px 72px;
-      }
-
-      /* header */
-      .bar {
-        display: flex;
-        justify-content: flex-end;
-      }
-      .lang {
-        font-size: 12px;
-        letter-spacing: 0.08em;
-        color: var(--muted);
-        padding: 6px 14px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        transition: border-color 0.2s, color 0.2s;
-      }
-      .lang:hover {
-        color: var(--ink);
-        border-color: var(--faint);
-      }
-
-      /* hero */
-      .hero {
-        text-align: center;
-        padding: 56px 0 72px;
-      }
-      .avatar {
-        width: 88px;
-        height: 88px;
-        margin: 0 auto;
-        border-radius: 50%;
-        object-fit: cover;
-        box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--line);
-      }
-      .eyebrow {
-        margin: 32px 0 0;
-        font-size: 11px;
-        letter-spacing: 0.24em;
-        color: var(--faint);
-        text-transform: uppercase;
-      }
-      .hero h1 {
-        margin: 10px 0 0;
-        font-size: 30px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        line-height: 1.4;
-      }
-      .hero h1 span {
-        display: block;
-        margin-top: 4px;
-        font-size: 13px;
-        font-weight: 400;
-        letter-spacing: 0.12em;
-        color: var(--muted);
-      }
-      .bio {
-        max-width: 30em;
-        margin: 28px auto 0;
-        color: var(--muted);
-      }
-
-      /* section */
-      section + section {
-        margin-top: 80px;
-      }
-      .label {
-        display: flex;
-        align-items: baseline;
-        gap: 12px;
-        margin: 0 0 20px;
-        font-size: 18px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-      }
-      .label small {
-        font-size: 11px;
-        font-weight: 400;
-        letter-spacing: 0.24em;
-        color: var(--faint);
-        text-transform: uppercase;
-      }
-
-      /* featured work */
-      .feature {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        overflow: hidden;
-      }
-      .feature-body {
-        padding: 28px 28px 8px;
-      }
-      .app {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-      }
-      .app-icon {
-        width: 56px;
-        height: 56px;
-        border-radius: 14px;
-        border: 1px solid var(--line);
-        flex: none;
-      }
-      .app h3 {
-        margin: 0;
-        font-size: 20px;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        line-height: 1.4;
-      }
-      .app p {
-        margin: 2px 0 0;
-        font-size: 13px;
-        color: var(--muted);
-        line-height: 1.6;
-      }
-      .tags {
-        display: flex;
-        gap: 6px;
-        margin: 20px 0 0;
-        padding: 0;
-        list-style: none;
-      }
-      .tags li {
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        color: var(--muted);
-        background: var(--bg);
-        padding: 2px 10px;
-        border-radius: 999px;
-      }
-      .lead {
-        margin: 16px 0 0;
-      }
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 24px 0 0;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 13px;
-        font-weight: 500;
-        padding: 10px 18px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        transition: background 0.2s, border-color 0.2s, color 0.2s;
-      }
-      .btn:hover {
-        border-color: var(--faint);
-      }
-      .btn.primary {
-        background: var(--ink);
-        border-color: var(--ink);
-        color: var(--bg);
-      }
-      .btn.primary:hover {
-        background: #3d3a35;
-      }
-      .shot {
-        margin: 28px 0 0;
-        padding: 32px 28px 0;
-        background: linear-gradient(180deg, #eef2f4 0%, #e4ebef 100%);
-        display: flex;
-        justify-content: center;
-        height: 360px;
-        overflow: hidden;
-      }
-      .shot img {
-        width: 230px;
-        height: auto;
-        align-self: flex-start;
-        clip-path: inset(0.5% 1.1% 0 1.1% round 14% / 7%);
-      }
-
-      /* list rows */
-      .list {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        border-top: 1px solid var(--line);
-      }
-      .list li {
-        border-bottom: 1px solid var(--line);
-      }
-      .row {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        padding: 20px 4px;
-        transition: padding 0.25s;
-      }
-      .row:hover {
-        padding-left: 10px;
-      }
-      .row-main {
-        flex: 1;
-        min-width: 0;
-      }
-      .row-title {
-        display: block;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-      }
-      .row-sub {
-        display: block;
-        font-size: 13px;
-        color: var(--muted);
-        line-height: 1.7;
-      }
-      .arrow {
-        flex: none;
-        color: var(--faint);
-        transition: color 0.2s, transform 0.25s;
-      }
-      .row:hover .arrow {
-        color: var(--ink);
-        transform: translate(2px, -2px);
-      }
-      .sub-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px 16px;
-        padding: 0 4px 20px;
-        margin-top: -8px;
-        font-size: 13px;
-      }
-      .sub-actions a {
-        color: var(--muted);
-        border-bottom: 1px solid var(--line);
-      }
-      .sub-actions a:hover {
-        color: var(--ink);
-      }
-
-      .feature .sub-actions {
-        padding: 20px 0 0;
-        margin: 0;
-      }
-      .feature + .feature {
-        margin-top: 24px;
-      }
-      .app-icon.myking {
-        background: linear-gradient(135deg, #ffffff 0%, #e8b923 100%);
-      }
-      .shot.device {
-        background: linear-gradient(180deg, #fbf6e6 0%, #f6ecc8 100%);
-      }
-      .shot.device img {
-        width: 220px;
-        clip-path: none;
-        border: 7px solid #1c1c1e;
-        border-bottom: 0;
-        border-radius: 34px 34px 0 0;
-        box-shadow: 0 18px 40px rgba(35, 33, 30, 0.12);
-      }
-      .more {
-        margin-top: 32px;
-      }
-      .note {
-        margin: 0;
-        color: var(--muted);
-      }
-
-      footer {
-        margin-top: 96px;
-        text-align: center;
-        font-size: 12px;
-        letter-spacing: 0.08em;
-        color: var(--faint);
-      }
-
-      /* entrance */
-      @media (prefers-reduced-motion: no-preference) {
-        .fade {
-          animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-        }
-        .fade:nth-child(2) { animation-delay: 0.08s; }
-        .fade:nth-child(3) { animation-delay: 0.16s; }
-        .fade:nth-child(4) { animation-delay: 0.24s; }
-        @keyframes rise {
-          from {
-            opacity: 0;
-            transform: translateY(12px);
-          }
-        }
-      }
-
-      @media (max-width: 560px) {
-        .page {
-          padding: 16px 20px 56px;
-        }
-        .hero {
-          padding: 40px 0 56px;
-        }
-        .hero h1 {
-          font-size: 26px;
-        }
-        section + section {
-          margin-top: 64px;
-        }
-        .feature-body {
-          padding: 24px 20px 4px;
-        }
-        .shot {
-          height: 320px;
-          padding: 28px 20px 0;
-        }
-        .shot img {
-          width: 210px;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="./assets/base.css" />
+    <link rel="stylesheet" href="./assets/portfolio.css" />
   </head>
   <body>
     <div class="page">
@@ -404,7 +41,7 @@
         <a class="lang" href="./" hreflang="ja" lang="ja">日本語</a>
       </div>
 
-      <header class="hero fade">
+      <header class="hero">
         <img
           class="avatar"
           src="./assets/misuke-avatar.jpg"
@@ -422,10 +59,10 @@
       </header>
 
       <main>
-        <section class="fade" aria-labelledby="works-title">
-          <h2 class="label" id="works-title">Apps<small>Works</small></h2>
+        <section aria-labelledby="works-title">
+          <h2 class="label" id="works-title">Apps</h2>
 
-          <article class="feature" aria-labelledby="chirastock-title">
+          <article class="feature chirastock" aria-labelledby="chirastock-title">
             <div class="feature-body">
               <div class="app">
                 <img
@@ -451,8 +88,9 @@
                 what to buy next.
               </p>
               <div class="actions">
+                <a class="btn primary" href="./chirastock/en.html">Learn more →</a>
                 <a
-                  class="btn primary"
+                  class="btn"
                   href="https://apps.apple.com/us/app/chirastock/id6756490212"
                   >App Store</a
                 >
@@ -461,7 +99,6 @@
                   href="https://play.google.com/store/apps/details?id=com.chirastock.mobile&amp;hl=en"
                   >Google Play</a
                 >
-                <a class="btn" href="./chirastock/en.html">Learn more →</a>
               </div>
               <div class="sub-actions">
                 <a href="https://miryowasuke.github.io/chirastock-privacy/privacy-en.html"
@@ -480,16 +117,16 @@
                 alt="Chirastock inventory list. Items in stock are blue, running low are yellow, and out of stock are red."
                 width="1004"
                 height="2032"
-                loading="lazy"
+                loading="eager"
               />
             </figure>
           </article>
 
-          <article class="feature" aria-labelledby="myking-title">
+          <article class="feature my-king" aria-labelledby="myking-title">
             <div class="feature-body">
               <div class="app">
                 <img
-                  class="app-icon myking"
+                  class="app-icon"
                   src="./assets/my-king/icon.png"
                   alt=""
                   width="56"
@@ -507,8 +144,8 @@
                 Your favorite ramen shops, movies you have watched again and again, characters you love. My King lets you drag your favorites into your own order and look back at them with photos. The more you rank, the better you see what you really like.
               </p>
               <div class="actions">
-                <a class="btn primary" href="https://apps.apple.com/jp/app/id6784957380">App Store</a>
-                <a class="btn" href="./my-king/">Learn more →</a>
+                <a class="btn primary" href="./my-king/">Learn more →</a>
+                <a class="btn" href="https://apps.apple.com/jp/app/id6784957380">App Store</a>
               </div>
               <div class="sub-actions">
                 <a href="https://miryowasuke.github.io/my-king-privacy/privacy.html"
@@ -528,10 +165,54 @@
               />
             </figure>
           </article>
+
+          <article class="feature niconobi" aria-labelledby="niconobi-title">
+            <div class="feature-body">
+              <div class="app">
+                <img
+                  class="app-icon"
+                  src="./assets/niconobi/icon.png"
+                  alt=""
+                  width="56"
+                  height="56"
+                />
+                <div>
+                  <h3 id="niconobi-title">Niconobi</h3>
+                  <p>A daily habit journal with two little faces</p>
+                </div>
+              </div>
+              <ul class="tags" aria-label="Platforms">
+                <li>iOS</li>
+              </ul>
+              <p class="lead">
+                Read a few pages today? Pick the yellow face. Took a break? Pick the blue one. Add a short note if you like, then look back at your month on the calendar.
+              </p>
+              <div class="actions">
+                <a class="btn primary" href="./niconobi/">Learn more (Japanese) →</a>
+                <a class="btn" href="https://apps.apple.com/jp/app/id6758825839">App Store</a>
+              </div>
+              <div class="sub-actions">
+                <a href="https://miryowasuke.github.io/niconabi-pages/privacy.html"
+                  >Privacy Policy</a
+                >
+                <a href="https://miryowasuke.github.io/niconabi-pages/terms.html">Terms</a>
+                <a href="mailto:mwrs5113@gmail.com">Contact</a>
+              </div>
+            </div>
+            <figure class="shot device">
+              <img
+                src="./assets/niconobi/home.png"
+                alt="Niconobi calendar with nine days marked by yellow and blue faces"
+                width="1179"
+                height="2556"
+                loading="lazy"
+              />
+            </figure>
+          </article>
         </section>
 
-        <section class="fade" aria-labelledby="notes-title">
-          <h2 class="label" id="notes-title">Dev notes<small>Notes</small></h2>
+        <section aria-labelledby="notes-title">
+          <h2 class="label" id="notes-title">Dev notes</h2>
           <ul class="list">
             <li>
               <a class="row" href="https://x.com/misuke289498">
