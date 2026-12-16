@@ -53,103 +53,114 @@
       }
     </script>
     <link rel="stylesheet" href="./assets/base.css?v=f25f7dbc" />
-    <link rel="stylesheet" href="./assets/portfolio.css" />
+    <link rel="stylesheet" href="./assets/portfolio.css?v=d13c0df5" />
   </head>
   <body>
-    <div class="page">
+    <div class="page" id="top">
       <div class="bar">
+        <img class="avatar" src="./assets/misuke-avatar.jpg" alt="" width="44" height="44" />
+        <strong>みすけ</strong>
         <a class="lang" href="./index-en.html" hreflang="en" lang="en">English</a>
       </div>
 
       <header class="hero">
-        <img
-          class="avatar"
-          src="./assets/misuke-avatar.jpg"
-          alt=""
-          width="88"
-          height="88"
-        />
-        <p class="eyebrow">Indie Developer · Sapporo</p>
-        <h1>みすけ<span lang="en">misuke</span></h1>
-        <p class="bio">日々の「続かない」をなんとかしたくて、個人でアプリを作っています。日常のちょっとした面倒を、アプリで少しずつ減らしていきます。</p>
+        <div>
+          <h1>暮らしのひと手間を、<span>アプリで軽く。</span></h1>
+          <p class="bio">こんにちは、みすけです。買い物のときや、一日の終わりに、気軽に使えるアプリを作っています。</p>
+        </div>
+        <nav class="shortcuts" aria-label="各アプリの紹介へ">
+          <a class="chirastock" href="#chirastock">
+            <img class="app-icon" src="./assets/portfolio/chirastock-icon.webp" alt="" width="72" height="72" />
+            <strong>チラストック</strong>
+            <span>在庫管理 ↓</span>
+          </a>
+          <a class="my-king" href="#my-king">
+            <img class="app-icon" src="./assets/portfolio/my-king-icon.webp" alt="" width="72" height="72" />
+            <strong>My King</strong>
+            <span>ランキング ↓</span>
+          </a>
+          <a class="niconobi" href="#niconobi">
+            <img class="app-icon" src="./assets/portfolio/niconobi-icon.webp" alt="" width="72" height="72" />
+            <strong>ニコノビ</strong>
+            <span>習慣日記 ↓</span>
+          </a>
+        </nav>
       </header>
 
       <main>
         <section aria-labelledby="works-title">
           <h2 class="label" id="works-title">作品<small>Works</small></h2>
 
-          <article class="feature chirastock" aria-labelledby="chirastock-title">
+          <article id="chirastock" class="feature chirastock" aria-labelledby="chirastock-title">
             <div class="feature-body">
               <div class="app">
                 <img
                   class="app-icon"
-                  src="./assets/screenshots/Icon_chirastock.png"
+                  src="./assets/portfolio/chirastock-icon.webp"
                   alt=""
                   width="56"
                   height="56"
                 />
                 <div>
                   <h3 id="chirastock-title">チラストック</h3>
-                  <p>家族で共有する日用品の在庫表</p>
+                  <p>家族で共有する在庫表</p>
                 </div>
               </div>
               <ul class="tags" aria-label="対応プラットフォーム">
                 <li>iOS</li>
                 <li>Android</li>
               </ul>
-              <p class="lead">買い物中に「洗剤、家にまだあったっけ？」と迷う。そんなときに使いたくて作りました。家族が買い足したものも、同じ一覧で確認できます。</p>
+              <p class="lead">「洗剤、まだ家にあったっけ？」買い物中でも、家族が買い足したものや残り少ないものを一覧で確認できます。</p>
               <div class="actions">
-                <a class="btn primary" href="./chirastock/">詳しく見る →</a>
-                <a
-                  class="btn"
-                  href="https://apps.apple.com/jp/app/%E3%83%81%E3%83%A9%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF-%E5%AE%B6%E6%97%8F%E3%81%A7%E5%85%B1%E6%9C%89%E3%81%99%E3%82%8B%E5%9C%A8%E5%BA%AB%E7%AE%A1%E7%90%86%E3%82%A2%E3%83%97%E3%83%AA/id6756490212"
-                  >App Store</a
-                >
-                <a
-                  class="btn"
-                  href="https://play.google.com/store/apps/details?id=com.chirastock.mobile"
-                  >Google Play</a
-                >
+                <a class="store-link" href="https://apps.apple.com/jp/app/%E3%83%81%E3%83%A9%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF-%E5%AE%B6%E6%97%8F%E3%81%A7%E5%85%B1%E6%9C%89%E3%81%99%E3%82%8B%E5%9C%A8%E5%BA%AB%E7%AE%A1%E7%90%86%E3%82%A2%E3%83%97%E3%83%AA/id6756490212">
+                  <img src="./assets/app-store-badge-ja.svg" width="109" height="40" alt="チラストックをApp Storeでダウンロード" />
+                </a>
+                <a class="store-link" href="https://play.google.com/store/apps/details?id=com.chirastock.mobile">
+                  <img src="./assets/google-play-badge-ja.png" width="135" height="40" alt="チラストックをGoogle Playで手に入れよう" />
+                </a>
+                <a class="details" href="./chirastock/" aria-label="チラストックについて詳しく見る">詳しく見る →</a>
               </div>
             </div>
             <figure class="shot">
               <img
-                src="./assets/screenshots/chirastock-inventory.png"
+                src="./assets/portfolio/chirastock-screen.webp"
                 alt="チラストックの在庫一覧。在庫ありは青、残り少は黄、在庫なしは赤で示している"
-                width="1004"
-                height="2032"
+                width="744"
+                height="1506"
                 loading="eager"
               />
             </figure>
           </article>
 
-          <article class="feature my-king" aria-labelledby="myking-title">
+          <article id="my-king" class="feature my-king" aria-labelledby="myking-title">
             <div class="feature-body">
               <div class="app">
                 <img
                   class="app-icon"
-                  src="./assets/my-king/icon.png"
+                  src="./assets/portfolio/my-king-icon.webp"
                   alt=""
                   width="56"
                   height="56"
                 />
                 <div>
                   <h3 id="myking-title">My King</h3>
-                  <p>写真で作る自分だけのランキング</p>
+                  <p>写真で作るマイランキング</p>
                 </div>
               </div>
               <ul class="tags" aria-label="対応プラットフォーム">
                 <li>iOS</li>
               </ul>
-              <p class="lead">何度も通うラーメン屋、繰り返し観た映画。メモ帳に散らばっていたお気に入りを、写真と一緒に好きな順に並べられます。</p>
+              <p class="lead">通い詰めたラーメン屋も、何度も観た映画も。お気に入りの写真を指で動かして、好きな順に並べられます。</p>
               <div class="actions">
-                <a class="btn primary" href="./my-king/">詳しく見る →</a>
-                <a class="btn" href="https://apps.apple.com/jp/app/my-king-%E7%A7%81%E3%81%A0%E3%81%91%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/id6784957380">App Store</a>
+                <a class="store-link" href="https://apps.apple.com/jp/app/my-king-%E7%A7%81%E3%81%A0%E3%81%91%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/id6784957380">
+                  <img src="./assets/app-store-badge-ja.svg" width="109" height="40" alt="My KingをApp Storeでダウンロード" />
+                </a>
+                <a class="details" href="./my-king/" aria-label="My Kingについて詳しく見る">詳しく見る →</a>
               </div>
             </div>
             <figure class="shot device">
               <img
-                src="./assets/my-king/home.png"
+                src="./assets/portfolio/my-king-screen.webp"
                 alt="My King のホーム画面。お茶、旅行先、ラーメン、推しキャラなどのランキングが写真付きのグリッドで並んでいる"
                 width="600"
                 height="1304"
@@ -158,36 +169,38 @@
             </figure>
           </article>
 
-          <article class="feature niconobi" aria-labelledby="niconobi-title">
+          <article id="niconobi" class="feature niconobi" aria-labelledby="niconobi-title">
             <div class="feature-body">
               <div class="app">
                 <img
                   class="app-icon"
-                  src="./assets/niconobi/icon.png"
+                  src="./assets/portfolio/niconobi-icon.webp"
                   alt=""
                   width="56"
                   height="56"
                 />
                 <div>
                   <h3 id="niconobi-title">ニコノビ</h3>
-                  <p>顔を選んで残す、毎日の習慣日記</p>
+                  <p>顔を選んで残す習慣日記</p>
                 </div>
               </div>
               <ul class="tags" aria-label="対応プラットフォーム">
                 <li>iOS</li>
               </ul>
-              <p class="lead">少し本を読めた日も、ひと休みした日も。顔をひとつ選ぶと、カレンダーにその日の記録が残ります。</p>
+              <p class="lead">本を数ページ読めた日は黄色の顔、ひと休みした日は青い顔。ひと月の記録をカレンダーで振り返れます。</p>
               <div class="actions">
-                <a class="btn primary" href="./niconobi/">詳しく見る →</a>
-                <a class="btn" href="https://apps.apple.com/jp/app/id6758825839">App Store</a>
+                <a class="store-link" href="https://apps.apple.com/jp/app/id6758825839">
+                  <img src="./assets/app-store-badge-ja.svg" width="109" height="40" alt="ニコノビをApp Storeでダウンロード" />
+                </a>
+                <a class="details" href="./niconobi/" aria-label="ニコノビについて詳しく見る">詳しく見る →</a>
               </div>
             </div>
             <figure class="shot device">
               <img
-                src="./assets/niconobi/home.png"
+                src="./assets/portfolio/niconobi-screen.webp"
                 alt="ニコノビの月間カレンダー。黄色と青の顔で9日分の記録を表示"
-                width="1179"
-                height="2556"
+                width="744"
+                height="1613"
                 loading="lazy"
               />
             </figure>
@@ -195,13 +208,32 @@
         </section>
 
         <section aria-labelledby="notes-title">
-          <h2 class="label" id="notes-title">開発メモ<small>Notes</small></h2>
+          <h2 class="label" id="notes-title">開発者について<small lang="en">About</small></h2>
+          <p class="lead">札幌でアプリを作っている、みすけです。買い物中に家の在庫を思い出せなかったり、日記が続かなかったり。そんな自分の経験から、アプリのアイデアが生まれています。</p>
           <ul class="list">
             <li>
               <a class="row" href="https://x.com/misuke289498">
                 <span class="row-main">
-                  <span class="row-title">開発の近況はXに書いています</span>
+                  <span class="row-title">Xで開発の近況を見る</span>
                   <span class="row-sub">@misuke289498</span>
+                </span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="row" href="mailto:chirastock.miwa@gmail.com">
+                <span class="row-main">
+                  <span class="row-title">チラストックのお問い合わせ</span>
+                  <span class="row-sub">chirastock.miwa@gmail.com</span>
+                </span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="row" href="mailto:mwrs5113@gmail.com">
+                <span class="row-main">
+                  <span class="row-title">My King・ニコノビのお問い合わせ</span>
+                  <span class="row-sub">mwrs5113@gmail.com</span>
                 </span>
                 <span class="arrow" aria-hidden="true">↗</span>
               </a>
@@ -210,7 +242,7 @@
         </section>
       </main>
 
-      <footer>© 2026 みすけ · Made in Sapporo</footer>
+      <footer>© 2026 みすけ · Made in Sapporo <a href="#top">先頭に戻る ↑</a></footer>
     </div>
   </body>
 </html>

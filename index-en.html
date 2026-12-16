@@ -43,37 +43,50 @@
       }
     </script>
     <link rel="stylesheet" href="./assets/base.css?v=f25f7dbc" />
-    <link rel="stylesheet" href="./assets/portfolio.css" />
+    <link rel="stylesheet" href="./assets/portfolio.css?v=d13c0df5" />
   </head>
   <body>
-    <div class="page">
+    <div class="page" id="top">
       <div class="bar">
+        <img class="avatar" src="./assets/misuke-avatar.jpg" alt="" width="44" height="44" />
+        <strong>misuke</strong>
         <a class="lang" href="./" hreflang="ja" lang="ja">日本語</a>
       </div>
 
       <header class="hero">
-        <img
-          class="avatar"
-          src="./assets/misuke-avatar.jpg"
-          alt=""
-          width="88"
-          height="88"
-        />
-        <p class="eyebrow">Indie Developer · Sapporo</p>
-        <h1>misuke</h1>
-        <p class="bio">I build apps to help me stick with the things I start and make everyday tasks a little easier.</p>
+        <div>
+          <h1>Small apps for <span>everyday life.</span></h1>
+          <p class="bio">Hi, I’m misuke. I make little apps for everyday moments, from grocery runs to winding down with a journal.</p>
+        </div>
+        <nav class="shortcuts" aria-label="Jump to an app">
+          <a class="chirastock" href="#chirastock">
+            <img class="app-icon" src="./assets/portfolio/chirastock-icon.webp" alt="" width="72" height="72" />
+            <strong>Chirastock</strong>
+            <span>Inventory ↓</span>
+          </a>
+          <a class="my-king" href="#my-king">
+            <img class="app-icon" src="./assets/portfolio/my-king-icon.webp" alt="" width="72" height="72" />
+            <strong>My King</strong>
+            <span>Rankings ↓</span>
+          </a>
+          <a class="niconobi" href="#niconobi">
+            <img class="app-icon" src="./assets/portfolio/niconobi-icon.webp" alt="" width="72" height="72" />
+            <strong>Niconobi</strong>
+            <span>Habits ↓</span>
+          </a>
+        </nav>
       </header>
 
       <main>
         <section aria-labelledby="works-title">
           <h2 class="label" id="works-title">Apps</h2>
 
-          <article class="feature chirastock" aria-labelledby="chirastock-title">
+          <article id="chirastock" class="feature chirastock" aria-labelledby="chirastock-title">
             <div class="feature-body">
               <div class="app">
                 <img
                   class="app-icon"
-                  src="./assets/screenshots/Icon_chirastock.png"
+                  src="./assets/portfolio/chirastock-icon.webp"
                   alt=""
                   width="56"
                   height="56"
@@ -87,24 +100,15 @@
                 <li>iOS</li>
                 <li>Android</li>
               </ul>
-              <p class="lead">
-                "Do we still have detergent at home?" I made Chirastock for
-                that moment in the store. Just change an item's color as it
-                runs low. Your family shares the same list, so everyone knows
-                what to buy next.
-              </p>
+              <p class="lead">“Do we still have detergent?” Check your family’s shared list at the store. The colors show what’s running low and what’s back in stock.</p>
               <div class="actions">
-                <a class="btn primary" href="./chirastock/en.html">Learn more →</a>
-                <a
-                  class="btn"
-                  href="https://apps.apple.com/us/app/chirastock/id6756490212"
-                  >App Store</a
-                >
-                <a
-                  class="btn"
-                  href="https://play.google.com/store/apps/details?id=com.chirastock.mobile&amp;hl=en"
-                  >Google Play</a
-                >
+                <a class="store-link" href="https://apps.apple.com/us/app/chirastock/id6756490212">
+                  <img src="./assets/app-store-badge-en.svg" width="120" height="40" alt="Download Chirastock on the App Store" />
+                </a>
+                <a class="store-link" href="https://play.google.com/store/apps/details?id=com.chirastock.mobile&amp;hl=en">
+                  <img src="./assets/google-play-badge-en.png" width="134" height="40" alt="Get Chirastock on Google Play" />
+                </a>
+                <a class="details" href="./chirastock/en.html" aria-label="Learn more about Chirastock">Learn more →</a>
               </div>
               <div class="sub-actions">
                 <a href="https://miryowasuke.github.io/chirastock-privacy/privacy-en.html"
@@ -119,21 +123,21 @@
             </div>
             <figure class="shot">
               <img
-                src="./assets/screenshots/chirastock-inventory.png"
+                src="./assets/portfolio/chirastock-screen.webp"
                 alt="Chirastock inventory list. Items in stock are blue, running low are yellow, and out of stock are red."
-                width="1004"
-                height="2032"
+                width="744"
+                height="1506"
                 loading="eager"
               />
             </figure>
           </article>
 
-          <article class="feature my-king" aria-labelledby="myking-title">
+          <article id="my-king" class="feature my-king" aria-labelledby="myking-title">
             <div class="feature-body">
               <div class="app">
                 <img
                   class="app-icon"
-                  src="./assets/my-king/icon.png"
+                  src="./assets/portfolio/my-king-icon.webp"
                   alt=""
                   width="56"
                   height="56"
@@ -146,12 +150,12 @@
               <ul class="tags" aria-label="Platforms">
                 <li>iOS</li>
               </ul>
-              <p class="lead">
-                Your favorite ramen shops, movies you have watched again and again, characters you love. My King lets you drag your favorites into your own order and look back at them with photos. The more you rank, the better you see what you really like.
-              </p>
+              <p class="lead">Rank your go-to ramen shops or the movies you keep rewatching. Drag the photos to put your favorites in order.</p>
               <div class="actions">
-                <a class="btn primary" href="./my-king/">Learn more →</a>
-                <a class="btn" href="https://apps.apple.com/jp/app/id6784957380">App Store</a>
+                <a class="store-link" href="https://apps.apple.com/jp/app/id6784957380">
+                  <img src="./assets/app-store-badge-en.svg" width="120" height="40" alt="Download My King on the App Store" />
+                </a>
+                <a class="details" href="./my-king/" hreflang="ja" aria-label="Learn more about My King (Japanese)">Learn more (Japanese) →</a>
               </div>
               <div class="sub-actions">
                 <a href="https://miryowasuke.github.io/my-king-privacy/privacy.html"
@@ -163,7 +167,7 @@
             </div>
             <figure class="shot device">
               <img
-                src="./assets/my-king/home.png"
+                src="./assets/portfolio/my-king-screen.webp"
                 alt="My King home screen showing rankings such as tea, travel spots, ramen, and favorite characters in a photo grid"
                 width="600"
                 height="1304"
@@ -172,12 +176,12 @@
             </figure>
           </article>
 
-          <article class="feature niconobi" aria-labelledby="niconobi-title">
+          <article id="niconobi" class="feature niconobi" aria-labelledby="niconobi-title">
             <div class="feature-body">
               <div class="app">
                 <img
                   class="app-icon"
-                  src="./assets/niconobi/icon.png"
+                  src="./assets/portfolio/niconobi-icon.webp"
                   alt=""
                   width="56"
                   height="56"
@@ -190,12 +194,12 @@
               <ul class="tags" aria-label="Platforms">
                 <li>iOS</li>
               </ul>
-              <p class="lead">
-                Read a few pages today? Pick the yellow face. Took a break? Pick the blue one. Add a short note if you like, then look back at your month on the calendar.
-              </p>
+              <p class="lead">Read a few pages? Tap the yellow face. Took a break? Tap the blue one. Add a note or look back at the month on your calendar.</p>
               <div class="actions">
-                <a class="btn primary" href="./niconobi/">Learn more (Japanese) →</a>
-                <a class="btn" href="https://apps.apple.com/jp/app/id6758825839">App Store</a>
+                <a class="store-link" href="https://apps.apple.com/jp/app/id6758825839">
+                  <img src="./assets/app-store-badge-en.svg" width="120" height="40" alt="Download Niconobi on the App Store" />
+                </a>
+                <a class="details" href="./niconobi/" hreflang="ja" aria-label="Learn more about Niconobi (Japanese)">Learn more (Japanese) →</a>
               </div>
               <div class="sub-actions">
                 <a href="https://miryowasuke.github.io/niconabi-pages/privacy.html"
@@ -207,10 +211,10 @@
             </div>
             <figure class="shot device">
               <img
-                src="./assets/niconobi/home.png"
+                src="./assets/portfolio/niconobi-screen.webp"
                 alt="Niconobi calendar with nine days marked by yellow and blue faces"
-                width="1179"
-                height="2556"
+                width="744"
+                height="1613"
                 loading="lazy"
               />
             </figure>
@@ -218,13 +222,32 @@
         </section>
 
         <section aria-labelledby="notes-title">
-          <h2 class="label" id="notes-title">Dev notes</h2>
+          <h2 class="label" id="notes-title">About the developer</h2>
+          <p class="lead">I’m misuke, an indie developer in Sapporo, Japan. My app ideas come from everyday experiences, like forgetting what’s in the cupboard while shopping or struggling to keep a journal.</p>
           <ul class="list">
             <li>
               <a class="row" href="https://x.com/misuke289498">
                 <span class="row-main">
-                  <span class="row-title">I post development updates on X</span>
+                  <span class="row-title">Development updates on X</span>
                   <span class="row-sub">@misuke289498 · mostly in Japanese</span>
+                </span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="row" href="mailto:chirastock.miwa@gmail.com">
+                <span class="row-main">
+                  <span class="row-title">Chirastock support</span>
+                  <span class="row-sub">chirastock.miwa@gmail.com</span>
+                </span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="row" href="mailto:mwrs5113@gmail.com">
+                <span class="row-main">
+                  <span class="row-title">My King and Niconobi support</span>
+                  <span class="row-sub">mwrs5113@gmail.com</span>
                 </span>
                 <span class="arrow" aria-hidden="true">↗</span>
               </a>
@@ -233,7 +256,7 @@
         </section>
       </main>
 
-      <footer>© 2026 misuke · Made in Sapporo</footer>
+      <footer>© 2026 misuke · Made in Sapporo <a href="#top">Back to top ↑</a></footer>
     </div>
   </body>
 </html>
