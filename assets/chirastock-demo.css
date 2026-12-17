@@ -1,0 +1,30 @@
+.chirastock { --accent: #104c42; --wash: #def1e9; }
+.hero .shot { background: #104c42; padding-bottom: 0; }
+.hero .shot img { margin-bottom: -18%; }
+.demo { display:grid; grid-template-columns: 1fr 1.2fr; align-items:center; gap:6%; padding:5%; background:var(--wash); border-radius:20px; }
+.demo h2 { margin-bottom:12px; color:var(--accent); }
+.demo small { display:block; margin-top:12px; color:var(--muted); }
+.sample { background:white; border-radius:18px; padding:clamp(14px,3vw,32px); box-shadow:0 8px 24px #11483f12; }
+.soap { display:flex; align-items:center; gap:16px; font-size:20px; }
+.soap img { border-radius:12px; }
+.levels { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:18px 0; }
+.levels button { cursor:pointer; padding:9px 0; border-radius:12px; border:2px solid transparent; font:600 14px/1.4 system-ui,sans-serif; color:#223637; background:var(--tint); }
+.levels span { display:block; font-size:20px; }
+.levels button:first-child { --tint:#edf6fc; --fill:#78b8df; }
+.levels button:nth-child(2) { --tint:#fff5e4; --fill:#ffb55d; }
+.levels button:last-child { --tint:#fff0ef; --fill:#f79a96; }
+.levels button[aria-pressed=true] { border-color:#223637; background:var(--fill); }
+.shared { font-size:15px; color:var(--accent); }
+@media(max-width:760px){
+  .demo { grid-template-columns:1fr; gap:20px; }
+  .hero .shot img { margin-bottom:-35%; }
+}
+.partner { border-top:1px solid #d5e4dc; padding-top:14px; color:var(--accent); }
+.mirror { margin:8px 0 12px; }
+.mirror span { border:2px solid transparent; border-radius:10px; padding:10px 0; text-align:center; font:600 14px/1.4 system-ui,sans-serif; color:#223637; background:#f2f5f4; }
+.mirror .active { border-color:#223637; }
+.mirror .active:first-child { background:#78b8df; }
+.mirror .active:nth-child(2) { background:#ffb55d; }
+.mirror .active:last-child { background:#f79a96; }
+.demo-download { display:inline-block; margin-top:14px; padding:10px 16px; background:#104c42; color:white; font-weight:700; border-radius:22px; }
+#how, #download { scroll-margin-top:80px; }

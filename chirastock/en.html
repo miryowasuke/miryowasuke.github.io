@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Chirastock is a simple inventory management app for households. Visualize stock levels of daily essentials and share with family. Reduce forgotten and duplicate purchases."
+      content="Check what’s in stock before you shop. Share everyday essentials with your partner or roommates and mark items low or out in a tap."
     />
     <meta name="robots" content="index,follow" />
 
@@ -13,32 +13,32 @@
     <meta property="og:locale" content="en_US" />
     <meta
       property="og:title"
-      content="Chirastock | Family Inventory Management App"
+      content="Chirastock | Shared household inventory for couples and families"
     />
     <meta
       property="og:description"
-      content="Visualize household stock and share with family. Reduce forgotten and duplicate purchases with a simple inventory app."
+      content="One shared list for everyday essentials. See what’s running low and what your partner already bought."
     />
     <meta
       property="og:url"
       content="https://miryowasuke.github.io/chirastock/en.html"
     />
-    <meta property="og:image" content="https://miryowasuke.github.io/assets/og/chirastock-en.png" />
+    <meta property="og:image" content="https://miryowasuke.github.io/assets/og/chirastock-shared-en.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Chirastock shared household inventory screen" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://miryowasuke.github.io/assets/og/chirastock-en.png" />
+    <meta name="twitter:image" content="https://miryowasuke.github.io/assets/og/chirastock-shared-en.png" />
     <meta name="twitter:image:alt" content="Chirastock shared household inventory screen" />
     <meta
       name="twitter:title"
-      content="Chirastock | Family Inventory Management App"
+      content="Chirastock | Shared household inventory for couples and families"
     />
     <meta
       name="twitter:description"
-      content="Visualize household stock and share with family. Reduce forgotten and duplicate purchases with a simple inventory app."
+      content="One shared list for everyday essentials. See what’s running low and what your partner already bought."
     />
 
     <link rel="canonical" href="https://miryowasuke.github.io/chirastock/en.html" />
@@ -50,7 +50,7 @@
     />
 
     <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon/chirastock.png" />
-    <title>Chirastock | Family Inventory Management App</title>
+    <title>Chirastock | Shared household inventory for couples and families</title>
 
     <script type="application/ld+json">
       {
@@ -65,7 +65,7 @@
         "url": "https://miryowasuke.github.io/chirastock/en.html",
         "downloadUrl": "https://apps.apple.com/us/app/chirastock/id6756490212",
         "publisher": { "@type": "Person", "name": "misuke" },
-        "description": "Chirastock is a simple inventory management app for households. Visualize stock levels of daily essentials and share with family. Reduce forgotten and duplicate purchases.",
+        "description": "Check what’s in stock before you shop. Share everyday essentials with your partner or roommates and mark items low or out in a tap.",
         "featureList": [
           "3-level color coding (in stock / low / out)",
           "Share with family and housemates",
@@ -81,6 +81,8 @@
 
     <link rel="stylesheet" href="../assets/base.css?v=f25f7dbc" />
     <link rel="stylesheet" href="../assets/app-page.css?v=80a7caff" />
+    <link rel="stylesheet" href="../assets/chirastock-demo.css" />
+    <script defer src="../assets/chirastock-demo.js"></script>
   </head>
   <body class="chirastock">
     <div class="wrap">
@@ -98,8 +100,8 @@
       <main>
         <section class="hero">
           <div>
-            <h1>Do we still have<span>detergent at home?</span></h1>
-            <p>Check your household inventory while you’re in the store. Three colors show what’s in stock, what’s running low and what’s run out.</p>
+            <h1>Do we still have <span>dish soap?</span></h1>
+            <p>Check your shared list before you buy it twice. One tap tells your household what’s in stock, running low, or out.</p>
             <div class="ctaRow">
               <a
                 class="storeBadgeLink"
@@ -135,181 +137,150 @@
               </a>
             </div>
             <nav class="jump">
-              <a href="#how">Guide</a>
+              <a href="#how">Try the demo</a>
               <a class="btn" href="#screenshots">Screens</a>
               <a class="btn" href="#features">Features</a>
               <a class="btn" href="#faq">FAQ</a>
             </nav>
           </div>
           <figure class="shot">
-            <img src="../assets/screenshots/chirastock-inventory.png" alt="Shared inventory with three stock levels, shown in Japanese" fetchpriority="high" />
+            <img src="../assets/screenshots/chirastock-en/home.webp" alt="Dish soap is out, paper towels are running low and coffee beans are in stock." fetchpriority="high" />
           </figure>
         </section>
 
+        <section id="how" class="section" aria-label="Interactive demo">
+          <div class="demo">
+            <div>
+              <h2>Just bought more?</h2>
+              <p>Tap blue for “In stock” and see what your partner sees.</p>
+              <small>This demo uses sample data. Nothing is saved or shared. Create an account in the app to share your own list.</small>
+            </div>
+            <div class="sample">
+              <div class="soap"><img src="../assets/screenshots/chirastock-en/soap.png" alt="" width="72" height="72" /><strong>Dish soap</strong></div>
+              <div class="levels" role="group" aria-label="Dish soap stock">
+                <button type="button" aria-pressed="false" data-level="in stock"><span aria-hidden="true">✓</span> In stock</button>
+                <button type="button" aria-pressed="false" data-level="running low"><span aria-hidden="true">!</span> Low</button>
+                <button type="button" aria-pressed="true" data-level="out of stock"><span aria-hidden="true">×</span> Out</button>
+              </div>
+              <div class="partner" aria-hidden="true">
+                <b>Your partner’s screen</b>
+                <div class="levels mirror"><span>✓ In stock</span><span>! Low</span><span class="active">× Out</span></div>
+              </div>
+              <p class="shared" aria-live="polite" aria-atomic="true">Red on both screens. Your partner can see you’re out of dish soap.</p>
+              <a class="demo-download" href="#download">Get Chirastock →</a>
+            </div>
+          </div>
+        </section>
+
         <aside class="recommend">
-              <h2>Recommended for</h2>
+              <h2>For your household</h2>
               <div class="list">
                 <div class="item">
                   <div>
                     <div class="itemTitle">
-                      Sharing inventory with family
+                      Share the shopping
                     </div>
                     <div class="muted">
-                      See who bought or used up what, instantly.
+                      When one of you buys more, tap blue so everyone knows.
                     </div>
                   </div>
                 </div>
                 <div class="item">
                   <div>
                     <div class="itemTitle">
-                      Reducing forgotten & duplicate purchases
+                      Skip the extra trip
                     </div>
-                    <div class="muted">Quick stock check before shopping.</div>
+                    <div class="muted">Sort by lowest stock to see what to pick up first.</div>
                   </div>
                 </div>
                 <div class="item">
                   <div>
                     <div class="itemTitle">
-                      Easier restocking of daily essentials
+                      Find the right brand
                     </div>
                     <div class="muted">
-                      Ideal for detergent, paper goods, shampoo, and more.
+                      Save a photo so your partner knows which one to buy.
                     </div>
                   </div>
                 </div>
               </div>
             </aside>
 
-        <section id="how" class="section" aria-label="How it works">
-          <div class="panel">
-            <h2>How it works</h2>
-            <div class="illusGrid" aria-label="Onboarding illustrations">
-              <div class="illusCard">
-                <div class="illusImgWrap">
-                  <img
-                    class="illusImg"
-                    src="../assets/screenshots/1_onboarding.png"
-                    alt="Check and update inventory"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="illusTitle">Quick stock check</div>
-                <p class="illusText">Update household stock at a glance.</p>
-              </div>
-              <div class="illusCard">
-                <div class="illusImgWrap">
-                  <img
-                    class="illusImg"
-                    src="../assets/screenshots/2_onboarding.png"
-                    alt="Share inventory with family"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="illusTitle">Share with family</div>
-                <p class="illusText">Fewer "Did you buy it?" exchanges.</p>
-              </div>
-              <div class="illusCard">
-                <div class="illusImgWrap">
-                  <img
-                    class="illusImg"
-                    src="../assets/screenshots/3_onboarding.png"
-                    alt="Purchase when out of stock"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="illusTitle">Reorder in one tap</div>
-                <p class="illusText">
-                  Registered URLs take you straight to purchase.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section id="screenshots" class="section">
           <h2>Screenshots</h2>
           <p class="muted">
-            Main screens (tap to enlarge).
+            Select any screen for a closer look.
           </p>
           <div class="shotGrid" aria-label="Screenshots">
             <a
               class="shotItem"
-              href="../assets/screenshots/en_img1.png"
+              href="../assets/screenshots/chirastock-en/01.webp"
               target="_blank"
               rel="noopener"
             >
               <img
                 class="shotImg"
-                src="../assets/screenshots/en_img1.png"
-                alt="Manage inventory without numbers"
+                src="../assets/screenshots/chirastock-en/01.webp"
+                alt="Three household supplies sorted by stock level"
                 loading="lazy"
               />
-              <div class="shotCap">Manage inventory without numbers</div>
+              <div class="shotCap">Check before you shop</div>
             </a>
             <a
               class="shotItem"
-              href="../assets/screenshots/en_img2.png"
+              href="../assets/screenshots/chirastock-en/02.webp"
               target="_blank"
               rel="noopener"
             >
               <img
                 class="shotImg"
-                src="../assets/screenshots/en_img2.png"
-                alt="Check at a glance Enough / Low / Out"
+                src="../assets/screenshots/chirastock-en/02.webp"
+                alt="The three colors for in stock, low and out"
                 loading="lazy"
               />
-              <div class="shotCap">Check at a glance Enough / Low / Out</div>
+              <div class="shotCap">Update with a tap</div>
             </a>
             <a
               class="shotItem"
-              href="../assets/screenshots/en_img3.png"
+              href="../assets/screenshots/chirastock-en/03.webp"
               target="_blank"
               rel="noopener"
             >
               <img
                 class="shotImg"
-                src="../assets/screenshots/en_img3.png"
-                alt="Add items instantly No thinking required"
+                src="../assets/screenshots/chirastock-en/03.webp"
+                alt="Sample invite code and copy button"
                 loading="lazy"
               />
-              <div class="shotCap">
-                Add items instantly. No thinking required.
-              </div>
+              <div class="shotCap">Invite your partner</div>
             </a>
             <a
               class="shotItem"
-              href="../assets/screenshots/en_img4.png"
+              href="../assets/screenshots/chirastock-en/04.webp"
               target="_blank"
               rel="noopener"
             >
               <img
                 class="shotImg"
-                src="../assets/screenshots/en_img4.png"
-                alt="Share household stock with family"
+                src="../assets/screenshots/chirastock-en/04.webp"
+                alt="Adding a photo of a bag of coffee"
                 loading="lazy"
               />
-              <div class="shotCap">
-                No more &quot;Did we buy this?&quot; Share with family.
-              </div>
+              <div class="shotCap">Add a photo</div>
             </a>
             <a
               class="shotItem"
-              href="../assets/screenshots/en_img5.png"
+              href="../assets/screenshots/chirastock-en/05.webp"
               target="_blank"
               rel="noopener"
             >
               <img
                 class="shotImg"
-                src="../assets/screenshots/en_img5.png"
-                alt="Buy instantly Open your favorite store in one tap"
+                src="../assets/screenshots/chirastock-en/05.webp"
+                alt="Saved product links for coffee and shampoo"
                 loading="lazy"
               />
-              <div class="shotCap">
-                Buy instantly. Open your favorite store in one tap.
-              </div>
+              <div class="shotCap">Save a store link</div>
             </a>
           </div>
         </section>
@@ -319,17 +290,17 @@
           <div class="grid2">
             <div class="item">
               <div>
-                <div class="itemTitle">3-level inventory</div>
+                <div class="itemTitle">Three stock levels</div>
                 <div class="muted">
-                  Switch states intuitively. Same rules for the whole family.
+                  Tap blue for in stock, yellow for running low, or red for out.
                 </div>
               </div>
             </div>
             <div class="item">
               <div>
-                <div class="itemTitle">Group management</div>
+                <div class="itemTitle">Shared groups</div>
                 <div class="muted">
-                  Organize by location: kitchen, bathroom, living room.
+                  Start with one household group. Premium lets you create more.
                 </div>
               </div>
             </div>
@@ -337,7 +308,7 @@
               <div>
                 <div class="itemTitle">Store links</div>
                 <div class="muted">
-                  Register URLs for one-tap reorder when out of stock.
+                  Save a product link to open the store page next time.
                 </div>
               </div>
             </div>
@@ -362,6 +333,10 @@
                   with up to 50 items each (500 items total), and no banner ads.</div>
             </details>
             <details>
+              <summary>How do I invite someone?</summary>
+              <div class="muted">Send your invite code to someone you trust. They sign up, select “Join group” and enter the code. Once you approve their request, you both see the same list.</div>
+            </details>
+            <details>
               <summary>Where is data stored?</summary>
               <div class="muted">On Firebase (Google Cloud). Access is restricted to
                   authenticated users.</div>
@@ -381,11 +356,11 @@
           </div>
         </section>
 
-        <section class="section download">
+        <section id="download" class="section download">
           <div class="card">
             <h2>Download</h2>
             <p class="muted">
-              Available for iPhone/iPad and Android.
+              Start free on iPhone, iPad or Android.
             </p>
             <div class="ctaRow">
               <a
