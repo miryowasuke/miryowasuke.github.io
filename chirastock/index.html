@@ -79,6 +79,8 @@
 
     <link rel="stylesheet" href="../assets/base.css?v=f25f7dbc" />
     <link rel="stylesheet" href="../assets/app-page.css?v=80a7caff" />
+    <link rel="stylesheet" href="../assets/chirastock-demo-ja.css" />
+    <script defer src="../assets/chirastock-demo.js?v=2"></script>
   </head>
   <body class="chirastock">
     <div class="wrap">
@@ -142,6 +144,33 @@
           <figure class="shot">
             <img src="../assets/screenshots/chirastock-inventory.png" alt="日用品の在庫を青・黄・赤で区別した一覧" fetchpriority="high" />
           </figure>
+        </section>
+
+        <section id="demo" class="section" aria-label="在庫の共有を試す">
+          <div class="demo">
+            <h2>食器用洗剤を買い足したら？</h2>
+            <p>買い足したら青、残り少なくなったら黄色、なくなったら赤。上のカードで試してみましょう。</p>
+            <div class="sample">
+              <div class="soap"><img src="../assets/screenshots/chirastock-en/soap.png" alt="" width="44" height="44"><strong>食器用洗剤</strong><span>あなたの画面</span></div>
+              <div class="levels" role="group" aria-label="食器用洗剤の在庫">
+                <button type="button" aria-label="在庫ありに変更" aria-pressed="false" data-result="洗剤を買い足したことが家族にも伝わるので、二重買いを防げます。"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 13l5 5L20 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" aria-label="残り少に変更" aria-pressed="false" data-result="洗剤が残り少ないとわかるので、家族も早めに買い足せます。"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 013.4 0l8 15a1.6 1.6 0 01-1.4 2.3H3.7A1.6 1.6 0 012.3 19Z" fill="currentColor"/><path d="M12 9v5m0 3v.1" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></button>
+                <button type="button" aria-label="在庫なしに変更" aria-pressed="true" data-result="買い物中の家族も、洗剤が切れていることをその場で確認できます。"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11m0-11l-11 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+              </div>
+            </div>
+            <div class="sync"><span aria-hidden="true">↓</span> 家族の画面でも同じボタンが選ばれます</div>
+            <div class="sample">
+              <div class="soap"><img src="../assets/screenshots/chirastock-en/soap.png" alt="" width="44" height="44"><strong>食器用洗剤</strong><span>家族の画面</span></div>
+              <div class="levels mirror" aria-hidden="true">
+                <span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 13l5 5L20 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 013.4 0l8 15a1.6 1.6 0 01-1.4 2.3H3.7A1.6 1.6 0 012.3 19Z" fill="currentColor"/><path d="M12 9v5m0 3v.1" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <span class="active"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11m0-11l-11 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+              </div>
+            </div>
+            <p class="shared" aria-live="polite" aria-atomic="true">買い物中の家族も、洗剤が切れていることをその場で確認できます。</p>
+            <small>これはデモです。変更は保存・共有されません。</small>
+            <a class="demo-download" href="#download">チラストックをダウンロード</a>
+          </div>
         </section>
 
         <aside class="recommend">
@@ -383,7 +412,7 @@
           </div>
         </section>
 
-        <section class="section download">
+        <section id="download" class="section download">
           <div class="card">
             <h2>ダウンロード</h2>
             <p class="muted">

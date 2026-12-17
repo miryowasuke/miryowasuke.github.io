@@ -1,0 +1,22 @@
+#demo { scroll-margin-top:80px; }
+#demo .demo { max-width:550px; margin:auto; background:#fffbf5; color:#3c3a37; border-radius:24px; padding:20px clamp(10px,3vw,18px); font:15px/22px system-ui,sans-serif; }
+#demo .demo h2 { font:700 24px/1.22 system-ui,sans-serif; color:inherit; margin:0 0 8px; letter-spacing:normal; }
+#demo .demo p { margin:0 0 12px; color:#4b5f73; font:inherit; }
+#demo .demo .sample { background:white; border-radius:20px; padding:12px; }
+#demo .soap { display:flex; align-items:center; gap:8px; font-size:16px; }
+#demo .soap img { border-radius:14px; width:44px; height:44px; }
+#demo .soap strong { flex:1; font-weight:600; }
+#demo .soap span { background:#eff3f6; color:#4b5f73; font:600 13px/1.3 system-ui,sans-serif; padding:5px 9px; border-radius:10px; max-width:46%; }
+#demo .levels { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:10px; }
+#demo .levels > * { display:grid; place-items:center; height:44px; border-radius:12px; border:0; padding:0; color:#8b7355; background:var(--off); }
+#demo .levels button { cursor:pointer; }
+#demo .levels > :first-child { --off:#eef6fb; --on:#7db9de; }
+#demo .levels > :nth-child(2) { --off:#fffbf0; --on:#f4a460; }
+#demo .levels > :last-child { --off:#fff5f5; --on:#e88a8a; }
+#demo .levels [aria-pressed=true], #demo .levels .active { color:#5c4a37; background:var(--on); }
+#demo .sync { display:flex; align-items:center; justify-content:center; gap:6px; padding:10px 0; font-size:14px; color:#4b5f73; }
+#demo .sync span { font-size:18px; }
+#demo .demo .shared { margin:14px 0 6px; color:inherit; font:600 17px/23px system-ui,sans-serif; }
+#demo .demo small { display:block; color:#6b6a66; font-size:14px; line-height:21px; }
+#demo .demo .demo-download { display:block; margin-top:16px; padding:16px; background:#4b5f73; color:white; font:600 17px/1.25 system-ui,sans-serif; text-align:center; text-decoration:none; border-radius:16px; }
+#demo .demo p { text-wrap: balance; }
