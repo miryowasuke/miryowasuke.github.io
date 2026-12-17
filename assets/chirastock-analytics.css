@@ -1,0 +1,12 @@
+.cs-choice:not([hidden]) {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  flex-wrap:wrap; margin:10px auto 18px; padding:12px 16px; max-width:680px;
+  background:#f4f6f7; border-radius:16px; color:#32495c;
+  font:14px/1.5 system-ui,sans-serif; text-align:left;
+}
+.cs-choice summary {cursor:pointer;text-decoration:underline}
+.cs-choice button, .cs-settings {
+  background:white; border:1px solid #647787; border-radius:12px;
+  color:#32495c; padding:10px 14px; cursor:pointer; font:14px/1.5 system-ui,sans-serif;
+}
+.cs-settings {border:none; text-decoration:underline; background:transparent}
