@@ -20,3 +20,4 @@
 #demo .demo small { display:block; color:#6b6a66; font-size:14px; line-height:21px; }
 #demo .demo .demo-download { display:block; margin-top:16px; padding:16px; background:#4b5f73; color:white; font:600 17px/1.25 system-ui,sans-serif; text-align:center; text-decoration:none; border-radius:16px; }
 #demo .demo p { text-wrap: balance; }
+#demo .demo h2 + p span { display:inline-block; }
