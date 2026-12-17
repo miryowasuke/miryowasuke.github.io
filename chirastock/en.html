@@ -81,8 +81,8 @@
 
     <link rel="stylesheet" href="../assets/base.css?v=f25f7dbc" />
     <link rel="stylesheet" href="../assets/app-page.css?v=80a7caff" />
-    <link rel="stylesheet" href="../assets/chirastock-demo.css" />
-    <script defer src="../assets/chirastock-demo.js"></script>
+    <link rel="stylesheet" href="../assets/chirastock-demo.css?v=2" />
+    <script defer src="../assets/chirastock-demo.js?v=2"></script>
   </head>
   <body class="chirastock">
     <div class="wrap">
@@ -150,25 +150,28 @@
 
         <section id="how" class="section" aria-label="Interactive demo">
           <div class="demo">
-            <div>
-              <h2>Just bought more?</h2>
-              <p>Tap blue for “In stock” and see what your partner sees.</p>
-              <small>This demo uses sample data. Nothing is saved or shared. Create an account in the app to share your own list.</small>
-            </div>
+            <h2>Just bought more dish soap?</h2>
+            <p>Tap blue to restock, yellow when you’re running low, or red when you’re out. Try the top card.</p>
             <div class="sample">
-              <div class="soap"><img src="../assets/screenshots/chirastock-en/soap.png" alt="" width="72" height="72" /><strong>Dish soap</strong></div>
+              <div class="soap"><img src="../assets/screenshots/chirastock-en/soap.png" alt="" width="44" height="44"><strong>Dish soap</strong><span>Your screen</span></div>
               <div class="levels" role="group" aria-label="Dish soap stock">
-                <button type="button" aria-pressed="false" data-level="in stock"><span aria-hidden="true">✓</span> In stock</button>
-                <button type="button" aria-pressed="false" data-level="running low"><span aria-hidden="true">!</span> Low</button>
-                <button type="button" aria-pressed="true" data-level="out of stock"><span aria-hidden="true">×</span> Out</button>
+                <button type="button" aria-label="Set to In stock" aria-pressed="false" data-result="Your family can see you restocked, so no one buys another bottle by mistake."><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 13l5 5L20 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" aria-label="Set to Running low" aria-pressed="false" data-result="Everyone can see it’s almost time to buy more dish soap."><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 013.4 0l8 15a1.6 1.6 0 01-1.4 2.3H3.7A1.6 1.6 0 012.3 19Z" fill="currentColor"/><path d="M12 9v5m0 3v.1" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></button>
+                <button type="button" aria-label="Set to Out of stock" aria-pressed="true" data-result="Your family can see you’re out of dish soap, even while they’re shopping."><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11m0-11l-11 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
               </div>
-              <div class="partner" aria-hidden="true">
-                <b>Your partner’s screen</b>
-                <div class="levels mirror"><span>✓ In stock</span><span>! Low</span><span class="active">× Out</span></div>
-              </div>
-              <p class="shared" aria-live="polite" aria-atomic="true">Red on both screens. Your partner can see you’re out of dish soap.</p>
-              <a class="demo-download" href="#download">Get Chirastock →</a>
             </div>
+            <div class="sync"><span aria-hidden="true">↓</span> Your family sees the same color</div>
+            <div class="sample">
+              <div class="soap"><img src="../assets/screenshots/chirastock-en/soap.png" alt="" width="44" height="44"><strong>Dish soap</strong><span>Your family’s screen</span></div>
+              <div class="levels mirror" aria-hidden="true">
+                <span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 13l5 5L20 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 013.4 0l8 15a1.6 1.6 0 01-1.4 2.3H3.7A1.6 1.6 0 012.3 19Z" fill="currentColor"/><path d="M12 9v5m0 3v.1" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <span class="active"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11m0-11l-11 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+              </div>
+            </div>
+            <p class="shared" aria-live="polite" aria-atomic="true">Your family can see you’re out of dish soap, even while they’re shopping.</p>
+            <small>This is a demo. Nothing is saved or shared. Create an account in the app to share your own list.</small>
+            <a class="demo-download" href="#download">Get Chirastock</a>
           </div>
         </section>
 
