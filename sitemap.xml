@@ -25,6 +25,51 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://miryowasuke.github.io/chirastock/es.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://miryowasuke.github.io/chirastock/fr.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://miryowasuke.github.io/chirastock/pt.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://miryowasuke.github.io/chirastock/ko.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://miryowasuke.github.io/chirastock/ru.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://miryowasuke.github.io/chirastock/ar.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://miryowasuke.github.io/chirastock/vi.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://miryowasuke.github.io/chirastock/zh-Hans.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://miryowasuke.github.io/chirastock/zh-Hant.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://miryowasuke.github.io/my-king/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>

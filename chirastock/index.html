@@ -40,11 +40,17 @@
 
     <link rel="canonical" href="https://miryowasuke.github.io/chirastock/" />
     <link rel="alternate" hreflang="ja" href="https://miryowasuke.github.io/chirastock/" />
-    <link
-      rel="alternate"
-      hreflang="en"
-      href="https://miryowasuke.github.io/chirastock/en.html"
-    />
+    <link rel="alternate" hreflang="en" href="https://miryowasuke.github.io/chirastock/en.html" />
+    <link rel="alternate" hreflang="es-MX" href="https://miryowasuke.github.io/chirastock/es.html" />
+    <link rel="alternate" hreflang="fr-FR" href="https://miryowasuke.github.io/chirastock/fr.html" />
+    <link rel="alternate" hreflang="pt-BR" href="https://miryowasuke.github.io/chirastock/pt.html" />
+    <link rel="alternate" hreflang="ko" href="https://miryowasuke.github.io/chirastock/ko.html" />
+    <link rel="alternate" hreflang="ru" href="https://miryowasuke.github.io/chirastock/ru.html" />
+    <link rel="alternate" hreflang="ar" href="https://miryowasuke.github.io/chirastock/ar.html" />
+    <link rel="alternate" hreflang="vi" href="https://miryowasuke.github.io/chirastock/vi.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://miryowasuke.github.io/chirastock/zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://miryowasuke.github.io/chirastock/zh-Hant.html" />
+    <link rel="alternate" hreflang="x-default" href="https://miryowasuke.github.io/chirastock/en.html" />
     <link rel="sitemap" type="application/xml" href="../sitemap.xml" />
 
     <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon/chirastock.png" />
@@ -81,6 +87,8 @@
     <link rel="stylesheet" href="../assets/app-page.css?v=80a7caff" />
     <link rel="stylesheet" href="../assets/chirastock-demo-ja.css" />
     <script defer src="../assets/chirastock-demo.js?v=2"></script>
+    <link rel="stylesheet" href="../assets/chirastock-languages.css?v=1" />
+    <script defer src="../assets/chirastock-languages.js?v=1"></script>
   </head>
   <body class="chirastock">
     <div class="wrap">
@@ -91,7 +99,25 @@
         </div>
         <nav class="navUtils">
           <a href="../">アプリ一覧</a>
-          <a class="langLink" href="./en.html">English</a>
+          <details class="cs-languages">
+            <summary aria-label="言語を変更 · 日本語">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+              <span>日本語</span>
+            </summary>
+            <div class="cs-language-list">
+              <a href="./index.html" lang="ja" hreflang="ja" aria-current="page"><bdi>日本語</bdi></a>
+              <a href="./en.html" lang="en" hreflang="en"><bdi>English</bdi></a>
+              <a href="./es.html" lang="es-MX" hreflang="es-MX"><bdi>Español</bdi></a>
+              <a href="./fr.html" lang="fr-FR" hreflang="fr-FR"><bdi>Français</bdi></a>
+              <a href="./pt.html" lang="pt-BR" hreflang="pt-BR"><bdi>Português</bdi></a>
+              <a href="./ko.html" lang="ko" hreflang="ko"><bdi>한국어</bdi></a>
+              <a href="./ru.html" lang="ru" hreflang="ru"><bdi>Русский</bdi></a>
+              <a href="./ar.html" lang="ar" hreflang="ar"><bdi>العربية</bdi></a>
+              <a href="./vi.html" lang="vi" hreflang="vi"><bdi>Tiếng Việt</bdi></a>
+              <a href="./zh-Hans.html" lang="zh-Hans" hreflang="zh-Hans"><bdi>简体中文</bdi></a>
+              <a href="./zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant"><bdi>繁體中文</bdi></a>
+            </div>
+          </details>
         </nav>
       </header>
 

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="採買前先看看家裡還剩什麼。和家人或室友共用一份日用品清單，輕點一下就能標記哪些快用完了、哪些已經用完了。"
+    />
+    <meta name="robots" content="index,follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta
+      property="og:title"
+      content="Chirastock | 和家人一起管理日用品庫存"
+    />
+    <meta
+      property="og:description"
+      content="全家共用一份日用品清單，哪些快用完了、哪些家人已經買了，一目瞭然。"
+    />
+    <meta
+      property="og:url"
+      content="https://miryowasuke.github.io/chirastock/zh-Hant.html"
+    />
+    <meta property="og:image" content="https://miryowasuke.github.io/assets/og/chirastock-shared-en.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Chirastock 家庭共用的日用品庫存畫面" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://miryowasuke.github.io/assets/og/chirastock-shared-en.png" />
+    <meta name="twitter:image:alt" content="Chirastock 家庭共用的日用品庫存畫面" />
+    <meta
+      name="twitter:title"
+      content="Chirastock | 和家人一起管理日用品庫存"
+    />
+    <meta
+      name="twitter:description"
+      content="全家共用一份日用品清單，哪些快用完了、哪些家人已經買了，一目瞭然。"
+    />
+
+    <link rel="canonical" href="https://miryowasuke.github.io/chirastock/zh-Hant.html" />
+    <link rel="alternate" hreflang="ja" href="https://miryowasuke.github.io/chirastock/" />
+    <link rel="alternate" hreflang="en" href="https://miryowasuke.github.io/chirastock/en.html" />
+    <link rel="alternate" hreflang="es-MX" href="https://miryowasuke.github.io/chirastock/es.html" />
+    <link rel="alternate" hreflang="fr-FR" href="https://miryowasuke.github.io/chirastock/fr.html" />
+    <link rel="alternate" hreflang="pt-BR" href="https://miryowasuke.github.io/chirastock/pt.html" />
+    <link rel="alternate" hreflang="ko" href="https://miryowasuke.github.io/chirastock/ko.html" />
+    <link rel="alternate" hreflang="ru" href="https://miryowasuke.github.io/chirastock/ru.html" />
+    <link rel="alternate" hreflang="ar" href="https://miryowasuke.github.io/chirastock/ar.html" />
+    <link rel="alternate" hreflang="vi" href="https://miryowasuke.github.io/chirastock/vi.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://miryowasuke.github.io/chirastock/zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://miryowasuke.github.io/chirastock/zh-Hant.html" />
+    <link rel="alternate" hreflang="x-default" href="https://miryowasuke.github.io/chirastock/en.html" />
+
+    <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon/chirastock.png" />
+    <title>Chirastock | 和家人一起管理日用品庫存</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Chirastock",
+        "alternateName": ["チラストック", "Chirastock 日用品庫存管理"],
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "iOS, Android",
+        "inLanguage": "zh-Hant",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://miryowasuke.github.io/chirastock/zh-Hant.html",
+        "downloadUrl": "https://apps.apple.com/us/app/chirastock/id6756490212",
+        "publisher": { "@type": "Person", "name": "misuke" },
+        "description": "採買前先看看家裡還剩什麼。和家人或室友共用一份日用品清單，輕點一下就能標記哪些快用完了、哪些已經用完了。",
+        "featureList": [
+          "用三種顏色區分庫存狀態（充足、快用完、已用完）",
+          "與家人或室友共用清單",
+          "依位置或用途分組",
+          "儲存購買連結，方便再次下單",
+          "物品照片和備註",
+          "庫存異動紀錄"
+        ],
+        "privacyPolicy": "https://miryowasuke.github.io/chirastock-privacy/privacy-en.html",
+        "termsOfService": "https://miryowasuke.github.io/chirastock-privacy/terms-of-service-en.html"
+      }
+    </script>
+
+    <link rel="stylesheet" href="../assets/base.css?v=f25f7dbc" />
+    <link rel="stylesheet" href="../assets/app-page.css?v=80a7caff" />
+    <link rel="stylesheet" href="../assets/chirastock-demo.css?v=2" />
+    <script defer src="../assets/chirastock-demo.js?v=2"></script>
+    <link rel="stylesheet" href="../assets/chirastock-analytics.css" />
+    <script defer src="../assets/chirastock-analytics.js?v=2"></script>
+    <link rel="stylesheet" href="../assets/chirastock-languages.css?v=1" />
+    <script defer src="../assets/chirastock-languages.js?v=1"></script>
+  </head>
+  <body class="chirastock">
+    <div class="wrap">
+      <header class="nav">
+        <div class="brand">
+          <img class="logo" src="../assets/screenshots/Icon_chirastock.png" width="40" height="40" alt="" />
+          Chirastock
+        </div>
+        <nav class="navUtils">
+          <a href="../index-en.html">所有 App</a>
+          <details class="cs-languages">
+            <summary aria-label="切換語言 · 繁體中文">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+              <span>繁體中文</span>
+            </summary>
+            <div class="cs-language-list">
+              <a href="./index.html" lang="ja" hreflang="ja"><bdi>日本語</bdi></a>
+              <a href="./en.html" lang="en" hreflang="en"><bdi>English</bdi></a>
+              <a href="./es.html" lang="es-MX" hreflang="es-MX"><bdi>Español</bdi></a>
+              <a href="./fr.html" lang="fr-FR" hreflang="fr-FR"><bdi>Français</bdi></a>
+              <a href="./pt.html" lang="pt-BR" hreflang="pt-BR"><bdi>Português</bdi></a>
+              <a href="./ko.html" lang="ko" hreflang="ko"><bdi>한국어</bdi></a>
+              <a href="./ru.html" lang="ru" hreflang="ru"><bdi>Русский</bdi></a>
+              <a href="./ar.html" lang="ar" hreflang="ar"><bdi>العربية</bdi></a>
+              <a href="./vi.html" lang="vi" hreflang="vi"><bdi>Tiếng Việt</bdi></a>
+              <a href="./zh-Hans.html" lang="zh-Hans" hreflang="zh-Hans"><bdi>简体中文</bdi></a>
+              <a href="./zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page"><bdi>繁體中文</bdi></a>
+            </div>
+          </details>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <h1>家裡還有<span>洗碗精嗎？</span></h1>
+            <p>買之前先看一眼共用清單，就不怕重複買。輕點一下，家人就知道哪些還夠用、哪些快用完了、哪些已經用完了。</p>
+            <div class="ctaRow">
+              <a
+                class="storeBadgeLink"
+                href="https://apps.apple.com/us/app/chirastock/id6756490212"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="在 App Store 下載"
+              >
+                <img
+                  class="storeBadge"
+                  src="../assets/app-store-badge-en.svg"
+                  alt="在 App Store 下載"
+                  width="144"
+                  height="48"
+                  loading="eager"
+                />
+              </a>
+              <a
+                class="storeBadgeLink"
+                href="https://play.google.com/store/apps/details?id=com.chirastock.mobile&hl=en"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="在 Google Play 下載"
+              >
+                <img
+                  class="storeBadge"
+                  src="../assets/google-play-badge-en.png"
+                  alt="在 Google Play 下載"
+                  width="161"
+                  height="48"
+                  loading="eager"
+                />
+              </a>
+            </div>
+            <nav class="jump">
+              <a href="#how">試用看看</a>
+              <a class="btn" href="#screenshots">App 畫面</a>
+              <a class="btn" href="#features">主要功能</a>
+              <a class="btn" href="#faq">常見問題</a>
+            </nav>
+          </div>
+          <figure class="shot">
+            <img src="../assets/screenshots/chirastock-en/home.webp" alt="洗碗精已用完，廚房紙巾快用完了，咖啡豆還很充足。" fetchpriority="high" />
+          </figure>
+        </section>
+
+        <section id="how" class="section" aria-label="體驗庫存共享">
+          <div class="demo">
+            <h2>剛買了一瓶洗碗精嗎？</h2>
+            <p>試著點一下第一張卡片上的按鈕。剛補貨就點藍色，快用完了點黃色，已經用完了點紅色。</p>
+            <div class="sample">
+              <div class="soap"><img src="../assets/screenshots/chirastock-en/soap.png" alt="" width="44" height="44"><strong>洗碗精</strong><span>你的畫面</span></div>
+              <div class="levels" role="group" aria-label="洗碗精庫存">
+                <button type="button" aria-label="標記為充足" aria-pressed="false" data-result="家人看到你已經補貨，就不會再多買一瓶了。"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 13l5 5L20 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" aria-label="標記為快用完" aria-pressed="false" data-result="大家都看得到洗碗精快用完了，下次採買時就能順便買一瓶。"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 013.4 0l8 15a1.6 1.6 0 01-1.4 2.3H3.7A1.6 1.6 0 012.3 19Z" fill="currentColor"/><path d="M12 9v5m0 3v.1" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></button>
+                <button type="button" aria-label="標記為已用完" aria-pressed="true" data-result="家人在外面採買時，也能看到家裡的洗碗精已經用完了。"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11m0-11l-11 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+              </div>
+            </div>
+            <div class="sync"><span aria-hidden="true">↓</span> 家人的畫面也會顯示相同的顏色</div>
+            <div class="sample">
+              <div class="soap"><img src="../assets/screenshots/chirastock-en/soap.png" alt="" width="44" height="44"><strong>洗碗精</strong><span>家人的畫面</span></div>
+              <div class="levels mirror" aria-hidden="true">
+                <span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 13l5 5L20 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 013.4 0l8 15a1.6 1.6 0 01-1.4 2.3H3.7A1.6 1.6 0 012.3 19Z" fill="currentColor"/><path d="M12 9v5m0 3v.1" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <span class="active"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11m0-11l-11 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+              </div>
+            </div>
+            <p class="shared" aria-live="polite" aria-atomic="true">家人在外面採買時，也能看到家裡的洗碗精已經用完了。</p>
+            <small>這裡是試用畫面，操作不會儲存或分享。想和家人共用自己的清單，請先在 App 內建立帳號。</small>
+            <a class="demo-download" href="#download">下載 Chirastock</a>
+          </div>
+        </section>
+
+        <aside class="recommend">
+              <h2>全家採買更輕鬆</h2>
+              <div class="list">
+                <div class="item">
+                  <div>
+                    <div class="itemTitle">
+                      分頭採買也不怕重複買
+                    </div>
+                    <div class="muted">
+                      買好後點一下藍色，家人就知道已經買過了。
+                    </div>
+                  </div>
+                </div>
+                <div class="item">
+                  <div>
+                    <div class="itemTitle">
+                      不用再跑一趟
+                    </div>
+                    <div class="muted">依庫存由少到多排序，先看看哪些最需要補貨。</div>
+                  </div>
+                </div>
+                <div class="item">
+                  <div>
+                    <div class="itemTitle">
+                      一眼認出慣用的品牌
+                    </div>
+                    <div class="muted">
+                      存一張照片，家人就知道該買哪一款。
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+        <section id="screenshots" class="section">
+          <h2>App 畫面</h2>
+          <p class="muted">
+            點一下畫面就能放大查看。
+          </p>
+          <div class="shotGrid" aria-label="App 畫面">
+            <a
+              class="shotItem"
+              href="../assets/screenshots/chirastock-en/01.webp"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                class="shotImg"
+                src="../assets/screenshots/chirastock-en/01.webp"
+                alt="依庫存量排序的三種日用品"
+                loading="lazy"
+              />
+              <div class="shotCap">採買前先看庫存</div>
+            </a>
+            <a
+              class="shotItem"
+              href="../assets/screenshots/chirastock-en/02.webp"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                class="shotImg"
+                src="../assets/screenshots/chirastock-en/02.webp"
+                alt="用三種顏色表示充足、快用完和已用完"
+                loading="lazy"
+              />
+              <div class="shotCap">輕點一下更新庫存</div>
+            </a>
+            <a
+              class="shotItem"
+              href="../assets/screenshots/chirastock-en/03.webp"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                class="shotImg"
+                src="../assets/screenshots/chirastock-en/03.webp"
+                alt="邀請碼範例和複製按鈕"
+                loading="lazy"
+              />
+              <div class="shotCap">邀請家人</div>
+            </a>
+            <a
+              class="shotItem"
+              href="../assets/screenshots/chirastock-en/04.webp"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                class="shotImg"
+                src="../assets/screenshots/chirastock-en/04.webp"
+                alt="加入一包咖啡豆的照片"
+                loading="lazy"
+              />
+              <div class="shotCap">加入照片</div>
+            </a>
+            <a
+              class="shotItem"
+              href="../assets/screenshots/chirastock-en/05.webp"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                class="shotImg"
+                src="../assets/screenshots/chirastock-en/05.webp"
+                alt="已儲存的咖啡和洗髮精購買連結"
+                loading="lazy"
+              />
+              <div class="shotCap">儲存購買連結</div>
+            </a>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>主要功能</h2>
+          <div class="grid2">
+            <div class="item">
+              <div>
+                <div class="itemTitle">三種庫存狀態</div>
+                <div class="muted">
+                  還夠用就點藍色，快用完了點黃色，已經用完了點紅色。
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div>
+                <div class="itemTitle">群組共享</div>
+                <div class="muted">
+                  先建立一個家庭群組。升級至 Premium 後，就能建立更多群組。
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div>
+                <div class="itemTitle">購買連結</div>
+                <div class="muted">
+                  儲存商品連結，下次購買時就能直接開啟商品頁面。
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div>
+                <div class="itemTitle">照片與備註</div>
+                <div class="muted">
+                  加上物品照片，記下尺寸、型號等資訊。
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" class="section">
+          <h2>常見問題</h2>
+          <div class="list">
+            <details>
+              <summary>可以免費使用嗎？</summary>
+              <div class="muted">免費版可使用 1 個群組，最多可加入 20 項物品，並會顯示橫幅廣告。在 App 內一次買斷 Premium 即可移除橫幅廣告，最多可使用 10 個群組，每個群組最多可加入 50 項物品，共 500 項。</div>
+            </details>
+            <details>
+              <summary>如何邀請其他人加入？</summary>
+              <div class="muted">把邀請碼傳給你信任的人。對方註冊後，選擇「加入群組」並輸入邀請碼。你核准申請後，雙方就能看到同一份清單。</div>
+            </details>
+            <details>
+              <summary>資料儲存在哪裡？</summary>
+              <div class="muted">資料儲存在 Firebase（Google Cloud），只有通過身分驗證的使用者才能存取。</div>
+            </details>
+            <details>
+              <summary>在哪裡查看隱私權政策和服務條款？</summary>
+              <div class="muted"><a
+                    href="https://miryowasuke.github.io/chirastock-privacy/privacy-en.html"
+                    >隱私權政策</a
+                  >
+                  /
+                  <a
+                    href="https://miryowasuke.github.io/chirastock-privacy/terms-of-service-en.html"
+                    >服務條款</a
+                  ></div>
+            </details>
+          </div>
+        </section>
+
+        <section id="download" class="section download">
+          <div class="card">
+            <h2>下載 App</h2>
+            <p class="muted">
+              在 iPhone、iPad 或 Android 裝置上免費開始使用。
+            </p>
+            <div class="ctaRow">
+              <a
+                class="storeBadgeLink"
+                href="https://apps.apple.com/us/app/chirastock/id6756490212"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="在 App Store 下載"
+              >
+                <img
+                  class="storeBadge"
+                  src="../assets/app-store-badge-en.svg"
+                  alt="在 App Store 下載"
+                  width="144"
+                  height="48"
+                  loading="lazy"
+                />
+              </a>
+              <a
+                class="storeBadgeLink"
+                href="https://play.google.com/store/apps/details?id=com.chirastock.mobile&hl=en"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="在 Google Play 下載"
+              >
+                <img
+                  class="storeBadge"
+                  src="../assets/google-play-badge-en.png"
+                  alt="在 Google Play 下載"
+                  width="161"
+                  height="48"
+                  loading="lazy"
+                />
+              </a>
+              <a class="btn" href="mailto:chirastock.miwa@gmail.com">聯絡我們</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>© 2026 Chirastock</div>
+        <div>
+          <a href="../index-en.html">所有 App</a>
+          <a href="https://miryowasuke.github.io/chirastock-privacy/privacy-en.html"
+            >隱私權政策</a
+          >
+          <a
+            href="https://miryowasuke.github.io/chirastock-privacy/terms-of-service-en.html"
+            >服務條款</a
+          >
+          <a href="https://apps.apple.com/us/app/chirastock/id6756490212"
+            >App Store</a
+          >
+          <a
+            href="https://play.google.com/store/apps/details?id=com.chirastock.mobile&hl=en"
+            >Google Play</a
+          >
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

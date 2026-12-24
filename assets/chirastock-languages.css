@@ -1,0 +1,78 @@
+.cs-languages {
+  position: relative;
+  border: 0;
+}
+.cs-languages > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 0;
+  font: inherit;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+.cs-languages > summary::-webkit-details-marker { display: none; }
+.cs-languages > summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  margin: -3px 3px 0;
+  transform: rotate(45deg);
+}
+.cs-languages[open] > summary::after { transform: rotate(225deg); margin-top: 3px; }
+.cs-language-list {
+  position: absolute;
+  z-index: 5;
+  inset-inline-end: 0;
+  top: calc(100% + 4px);
+  padding: 6px;
+  min-width: 192px;
+  max-height: min(65vh, 520px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px #142e231f;
+}
+.cs-language-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 44px;
+  padding: 7px 14px;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 9px;
+  font: 15px/1.6 system-ui, sans-serif;
+}
+.cs-language-list a:hover, .cs-language-list a:focus-visible,
+.cs-language-list a[aria-current] { background: var(--wash); color: var(--accent); }
+.cs-language-list a[aria-current]::after { content: "✓"; }
+.cs-language-list a:focus-visible { outline-offset: -2px; }
+.chirastock .navUtils { margin-inline-start: auto; }
+[dir="rtl"] .cs-choice:not([hidden]) { text-align: start; }
+[dir="rtl"] .brand, [dir="rtl"] .storeBadge { direction: ltr; }
+:lang(ko) .hero h1 { word-break: keep-all; }
+html:lang(ar) body, html:lang(ko) body, html:lang(zh) body,
+html:lang(vi) body, html:lang(ru) body { font-family: system-ui, sans-serif; }
+@media (max-width: 500px) {
+  .chirastock .nav { gap: 4px 12px; }
+  .chirastock .navUtils { gap: 10px; }
+}
+@media (max-width: 440px) {
+  .cs-languages > summary { min-width: 44px; justify-content: center; }
+  .cs-languages > summary svg { width: 20px; height: 20px; }
+  .cs-languages > summary span { display: none; }
+}
+@media (max-width: 365px) {
+  .chirastock .brand { font-size: 16px; gap: 6px; }
+  .chirastock .logo { width: 32px; height: 32px; }
+  .chirastock .nav { column-gap: 8px; }
+  .chirastock .navUtils { font-size: 13px; gap: 6px; }
+}
