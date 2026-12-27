@@ -64,7 +64,7 @@
         "alternateName": ["Chirastock", "チラストック 在庫管理"],
         "applicationCategory": "LifestyleApplication",
         "operatingSystem": "iOS, Android",
-        "inLanguage": "ja-JP",
+        "inLanguage": ["ja", "en", "zh-Hans", "zh-Hant", "es", "ar", "ko", "fr", "pt-BR", "ru", "vi"],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
         "url": "https://miryowasuke.github.io/chirastock/",
         "downloadUrl": [
@@ -93,6 +93,19 @@
     <script defer src="../assets/chirastock-demo.js?v=2"></script>
     <link rel="stylesheet" href="../assets/chirastock-languages.css?v=1" />
     <script defer src="../assets/chirastock-languages.js?v=1"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": "チラストックの使い方を動画で見る",
+      "description": "商品の登録から、3色での残量管理、家族の招待、買い物中の検索までをサンプル画面で紹介します。",
+      "inLanguage": "ja",
+      "uploadDate": "2026-12-27",
+      "duration": "PT2M13S",
+      "thumbnailUrl": "https://miryowasuke.github.io/assets/chirastock-video/ja.jpg",
+      "contentUrl": "https://miryowasuke.github.io/assets/chirastock-video/ja.mp4"
+    }
+    </script>
   </head>
   <body class="chirastock">
     <div class="wrap">
@@ -166,6 +179,7 @@
             </div>
             <nav class="jump">
               <a href="#how">使い方</a>
+              <a class="btn" href="#walkthrough">操作動画</a>
               <a class="btn" href="#screenshots">画面</a>
               <a class="btn" href="#features">機能</a>
               <a class="btn" href="#faq">FAQ</a>
@@ -288,6 +302,26 @@
               </div>
             </div>
           </div>
+        </section>
+
+        <section id="walkthrough" class="section" aria-labelledby="video-title">
+          <h2 id="video-title">チラストックの使い方を動画で見る</h2>
+          <p>商品の登録から、3色での残量管理、家族の招待、買い物中の検索までをサンプル画面で紹介します。</p>
+          <video controls playsinline preload="none" width="1600" height="900"
+            style="display:block;width:100%;height:auto;margin:1.25rem 0;border-radius:16px"
+            aria-label="チラストックの使い方を動画で見る" poster="../assets/chirastock-video/ja.jpg"
+            src="../assets/chirastock-video/ja.mp4"></video>
+          <p class="muted">2分13秒・日本語字幕・音声なしでも見られます · <a href="./en.html#walkthrough">Watch in English</a></p>
+          <details style="margin-top:1rem">
+            <summary style="cursor:pointer">操作手順を文章で読む</summary>
+            <ol>
+              <li>グループを作成し、ホーム右下の＋から商品名を入力します。写真は任意です。「商品を追加」をタップします。</li>
+              <li>在庫があれば青、残り少なら黄色、使い切ったら赤をタップします。</li>
+              <li>「招待」から招待文をコピーして家族に送ります。相手が6桁のコードで参加を申請したら、相手を確認して承認します。</li>
+              <li>買い物中は「在庫少ない順」で並べ、商品名で検索してメモを確認します。買い足したら青に戻します。</li>
+            </ol>
+          </details>
+          <p class="muted" style="margin-top:1rem">対応言語は日本語、英語、中国語（簡体字・繁体字）、スペイン語、アラビア語、韓国語、フランス語、ポルトガル語、ロシア語、ベトナム語です。</p>
         </section>
 
         <section id="screenshots" class="section">

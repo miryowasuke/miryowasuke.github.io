@@ -66,7 +66,7 @@
         "alternateName": ["チラストック", "Chirastock Inventory"],
         "applicationCategory": "LifestyleApplication",
         "operatingSystem": "iOS, Android",
-        "inLanguage": "en-US",
+        "inLanguage": ["ja", "en", "zh-Hans", "zh-Hant", "es", "ar", "ko", "fr", "pt-BR", "ru", "vi"],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "url": "https://miryowasuke.github.io/chirastock/en.html",
         "downloadUrl": [
@@ -97,6 +97,19 @@
     <script defer src="../assets/chirastock-analytics.js?v=2"></script>
     <link rel="stylesheet" href="../assets/chirastock-languages.css?v=1" />
     <script defer src="../assets/chirastock-languages.js?v=1"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": "How to use Chirastock",
+      "description": "Follow a sample household as they add items, update stock levels, invite family and check the list while shopping.",
+      "inLanguage": "en",
+      "uploadDate": "2026-12-27",
+      "duration": "PT2M13S",
+      "thumbnailUrl": "https://miryowasuke.github.io/assets/chirastock-video/en.jpg",
+      "contentUrl": "https://miryowasuke.github.io/assets/chirastock-video/en.mp4"
+    }
+    </script>
   </head>
   <body class="chirastock">
     <div class="wrap">
@@ -170,6 +183,7 @@
             </div>
             <nav class="jump">
               <a href="#how">Try the demo</a>
+              <a class="btn" href="#walkthrough">Watch the video</a>
               <a class="btn" href="#screenshots">Screens</a>
               <a class="btn" href="#features">Features</a>
               <a class="btn" href="#faq">FAQ</a>
@@ -241,6 +255,26 @@
                 </div>
               </div>
             </aside>
+
+        <section id="walkthrough" class="section" aria-labelledby="video-title">
+          <h2 id="video-title">How to use Chirastock</h2>
+          <p>Follow a sample household as they add items, update stock levels, invite family and check the list while shopping.</p>
+          <video controls playsinline preload="none" width="1600" height="900"
+            style="display:block;width:100%;height:auto;margin:1.25rem 0;border-radius:16px"
+            aria-label="How to use Chirastock" poster="../assets/chirastock-video/en.jpg"
+            src="../assets/chirastock-video/en.mp4"></video>
+          <p class="muted">2 min 13 sec · English on-screen text · Sound optional · <a href="./#walkthrough">日本語版を見る</a></p>
+          <details style="margin-top:1rem">
+            <summary style="cursor:pointer">Read the steps</summary>
+            <ol>
+              <li>Create a group. Tap + on the home screen, enter a name, optionally add a photo and tap “Add item.”</li>
+              <li>Tap blue for in stock, yellow for running low or red for out of stock.</li>
+              <li>Tap “Invite” and send the invitation privately. Ask your family member to join with the six-digit code, then check and approve their request.</li>
+              <li>Sort by “Lowest stock” or search by name. Check the note and tap blue after restocking.</li>
+            </ol>
+          </details>
+          <p class="muted" style="margin-top:1rem">The app supports Japanese, English, Chinese (Simplified and Traditional), Spanish, Arabic, Korean, French, Portuguese, Russian and Vietnamese.</p>
+        </section>
 
         <section id="screenshots" class="section">
           <h2>See Chirastock in action</h2>
